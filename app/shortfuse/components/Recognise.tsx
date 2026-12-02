@@ -40,7 +40,7 @@ export default function Recognise() {
           <div className={s.tally}>
             <p aria-live="polite">{tally(count)}</p>
           </div>
-          <OptInForm id="middle" button="Send me Day 1 free" fine="One short video a day. Unsubscribe any time." />
+          <OptInForm id="middle" button="Start the free course" fine="One short video a day. Unsubscribe any time." />
         </div>
       </div>
     </section>

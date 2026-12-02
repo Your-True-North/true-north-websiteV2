@@ -13,7 +13,7 @@ export default function Hero() {
             <p className={s.lede}>
               In the moment, you don&apos;t see it. The reaction is bigger than the thing. <em>The Short Fuse</em> is a free 14 day course to help you find what&apos;s actually lighting it.
             </p>
-            <OptInForm id="top" button="Send me Day 1 free" fine="One short video a day. Unsubscribe any time." />
+            <OptInForm id="top" button="Start the free course" fine="One short video a day. Unsubscribe any time." />
           </div>
           <div className={s.heroVid}>
             <figure className={s.heroPhoto}>

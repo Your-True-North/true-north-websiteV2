@@ -30,7 +30,7 @@ export default function StickyBar() {
   return (
     <div className={`${s.bar} ${show ? s.show : ''}`} aria-hidden={!show}>
       <p>The Short Fuse</p>
-      <button type="button" tabIndex={show ? 0 : -1} onClick={goToForm}>Get Day 1 →</button>
+      <button type="button" tabIndex={show ? 0 : -1} onClick={goToForm}>Start free →</button>
     </div>
   )
 }
