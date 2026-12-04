@@ -37,6 +37,12 @@ const PATTERN_AUDIT_TAG_ID = process.env.THE_PATTERN_AUDIT_TAG_ID
 const BREATHWORK_SEQUENCE_ID = '17656423'
 const ENERGY_HEALING_SEQUENCE_ID = '17656427'
 
+// The MAP (£333 a month for three months, Stripe payment link)
+// Paid men get the cohort tag and the paid welcome sequence in Kit.
+const MAP_COHORT_TAG_ID = '26826846' // "The MAP - January 2027 cohort"
+const MAP_WELCOME_SEQUENCE_ID = '2997883' // "The MAP - Welcome (paid)"
+const MAP_MONTHLY_PENCE = 33300
+
 // Resend
 const resend = new Resend(process.env.RESEND_API_KEY)
 const PATTERN_AUDIT_PAGE_URL = process.env.NEXT_PUBLIC_PATTERN_AUDIT_PAGE_URL || 'https://yourtruenorth.me/library/pattern-audit'
@@ -305,6 +311,36 @@ export async function POST(req: NextRequest) {
       if (priceIds.includes(ENERGY_HEALING_PRICE_ID)) {
         console.log('[Stripe Webhook] Energy Healing purchase detected for:', email)
         subscribeToConvertKitSequence(email, firstName, ENERGY_HEALING_SEQUENCE_ID)
+      }
+
+      const isMapPurchase =
+        session.mode === 'subscription' &&
+        session.currency === 'gbp' &&
+        (session.amount_subtotal === MAP_MONTHLY_PENCE || session.amount_total === MAP_MONTHLY_PENCE)
+
+      if (isMapPurchase && CONVERTKIT_API_KEY) {
+        console.log('[Stripe Webhook] The MAP purchase detected for:', email)
+        const kitBody = JSON.stringify({ api_secret: CONVERTKIT_API_KEY, email, first_name: firstName })
+        const results = await Promise.allSettled([
+          fetch(`https://api.convertkit.com/v3/tags/${MAP_COHORT_TAG_ID}/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: kitBody,
+          }),
+          fetch(`https://api.convertkit.com/v3/sequences/${MAP_WELCOME_SEQUENCE_ID}/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: kitBody,
+          }),
+        ])
+        results.forEach((r, i) => {
+          const what = i === 0 ? 'cohort tag' : 'welcome sequence'
+          if (r.status === 'rejected' || !r.value.ok) {
+            console.error(`[Stripe Webhook] ❌ The MAP ${what} failed for:`, email, r.status === 'rejected' ? r.reason : r.value.status)
+          } else {
+            console.log(`[Stripe Webhook] ✅ The MAP ${what} done for:`, email)
+          }
+        })
       }
     }
   }
