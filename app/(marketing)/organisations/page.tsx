@@ -543,7 +543,7 @@ export default function OrganisationsPage() {
             <div />
           </div>
           <p style={{ fontSize: '11px', color: 'rgba(255,255,255,0.25)', lineHeight: 1.8, textAlign: 'center' }}>
-            © 2025 True North. All rights reserved. True North is a trading name of Mason Roberts. All coaching, breathwork and energy healing services are provided for personal development purposes only and do not constitute medical, psychological or therapeutic treatment. If you are experiencing a mental health crisis please contact a qualified medical professional. Confidentiality is maintained throughout all client relationships.
+            © 2024 True North. All rights reserved. True North is a trading name of Mason Roberts. All coaching, breathwork and energy healing services are provided for personal development purposes only and do not constitute medical, psychological or therapeutic treatment. If you are experiencing a mental health crisis please contact a qualified medical professional. Confidentiality is maintained throughout all client relationships.
           </p>
         </div>
       </footer>

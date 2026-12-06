@@ -84,9 +84,6 @@ export default function Navigation() {
              <li><Link href="/">Home</Link></li>
              <li><Link href="/about">About</Link></li>
              <li><Link href="/work">Work With Me</Link></li>
-             <li>
-               <Link href="/circle" className="cor-link">KYN</Link>
-             </li>
              <li><Link href="/library">Library</Link></li>
              <li><Link href="/contact">Contact</Link></li>
              <li><Link href="/organisations">For Organisations</Link></li>
@@ -234,7 +231,6 @@ export default function Navigation() {
          <Link href="/" onClick={() => setIsOpen(false)}>Home</Link>
          <Link href="/about" onClick={() => setIsOpen(false)}>About</Link>
          <Link href="/work" onClick={() => setIsOpen(false)}>Work With Me</Link>
-         <Link href="/circle" onClick={() => setIsOpen(false)}>KYN</Link>
          <Link href="/library" onClick={() => setIsOpen(false)}>Library</Link>
          <Link href="/contact" onClick={() => setIsOpen(false)}>Contact</Link>
          <Link href="/organisations" onClick={() => setIsOpen(false)}>For Organisations</Link>

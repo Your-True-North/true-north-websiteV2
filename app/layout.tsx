@@ -2,7 +2,7 @@ import './globals.css'
 import GoogleAnalytics from './components/GoogleAnalytics'
 
 export const metadata = {
-  title: 'True North | Know Your North — Mason',
+  title: 'Know Your North',
   description: 'When men have clear direction, everything changes. Know Your North is a community for men who are done circling and ready to move — built around somatic work, real brotherhood, and the clarity to go where you\'re supposed to go.',
   keywords: 'mens transformation, know your north, masculine coaching, somatic therapy, breathwork, mens community, direction, clarity, mens coaching',
   authors: [{ name: 'Mason - True North' }],
@@ -14,7 +14,7 @@ export const metadata = {
   // crawlers cannot resolve, so no share image appears.
   metadataBase: new URL('https://yourtruenorth.me'),
   openGraph: {
-    title: 'True North | Know Your North',
+    title: 'Know Your North',
     description: 'For finding alignment with where you\'re supposed to be going — and then actually going there.',
     type: 'website',
     locale: 'en_GB',
@@ -31,7 +31,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'True North | Know Your North',
+    title: 'Know Your North',
     description: 'For finding alignment with where you\'re supposed to be going — and then actually going there.',
     images: ['/white-green-star.jpg'],
   },

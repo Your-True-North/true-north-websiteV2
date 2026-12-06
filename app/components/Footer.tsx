@@ -80,7 +80,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="footer-bottom">
           <div className="footer-bottom-left">
-            <p>&copy; 2025 True North. All rights reserved.</p>
+            <p>&copy; 2024 True North. All rights reserved.</p>
           </div>
           <div className="footer-bottom-right">
             <Link href="/privacy">Privacy</Link>
