@@ -54,7 +54,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content="CoR" />
+        <meta name="apple-mobile-web-app-title" content="KYN" />
         <meta name="mobile-web-app-capable" content="yes" />
         <style dangerouslySetInnerHTML={{__html: `
           * { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important; }

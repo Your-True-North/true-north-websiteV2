@@ -8,7 +8,9 @@ export default function Footer() {
   const pathname = usePathname();
 
   const protectedPaths = ['/admin', '/auth', '/community', '/organisations', '/short-fuse'];
-  const shouldHideFooter = protectedPaths.some(path => pathname?.startsWith(path));
+  // Pages rebuilt in the new design carry their own footer (app/components/tn).
+  const redesignedPaths = ['/'];
+  const shouldHideFooter = protectedPaths.some(path => pathname?.startsWith(path)) || redesignedPaths.includes(pathname || '');
 
   return (
     <footer className="footer" style={{

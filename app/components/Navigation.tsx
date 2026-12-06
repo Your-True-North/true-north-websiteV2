@@ -12,7 +12,9 @@ export default function Navigation() {
   const router = useRouter();
 
   const protectedPaths = ['/members', '/videos', '/forum', '/calls', '/journey', '/community', '/admin', '/auth', '/organisations', '/anger', '/short-fuse'];
-  const shouldHideNav = protectedPaths.some(path => pathname?.startsWith(path));
+  // Pages rebuilt in the new design carry their own menu (app/components/tn).
+  const redesignedPaths = ['/'];
+  const shouldHideNav = protectedPaths.some(path => pathname?.startsWith(path)) || redesignedPaths.includes(pathname || '');
 
   // Check if user is in members area (for contextual Dashboard/Logout display)
   const membersAreaPaths = ['/members', '/videos', '/forum', '/calls', '/journey', '/community'];
