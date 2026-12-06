@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { PlayIcon } from './ui'
 
 export type Video = { id: string; title: string; sub: string }
@@ -73,5 +73,59 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
         </div>
       ))}
     </div>
+  )
+}
+
+/** "Join the Waitlist" button that opens a small email form (KYN). Posts to /api/convertkit/waitlist. */
+export function WaitlistButton({ kind = 'clay', label = 'Join the Waitlist' }: { kind?: 'clay' | 'paper' | 'ink'; label?: string }) {
+  const [open, setOpen] = useState(false)
+  const [email, setEmail] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setBusy(true); setMsg('')
+    try {
+      const r = await fetch('/api/convertkit/waitlist', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email }) })
+      const d = await r.json().catch(() => ({}))
+      if (r.ok) {
+        try { (window as any).gtag?.('event', 'cor_waitlist_join') } catch {}
+        setMsg('success')
+      } else setMsg(d.error || 'Something went wrong. Please try again.')
+    } catch {
+      setMsg('Connection error. Please try again.')
+    } finally { setBusy(false) }
+  }
+
+  return (
+    <>
+      <button className={`btn ${kind}`} onClick={() => setOpen(true)}>{label}</button>
+      {open && (
+        <div role="dialog" aria-label="Join the waitlist" onClick={() => setOpen(false)}
+          style={{ position: 'fixed', inset: 0, zIndex: 50, background: 'rgba(29,28,26,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+          <div className="tn-card paper" style={{ width: 'min(460px, 100%)', position: 'relative', textAlign: 'left', color: '#1D1C1A' }} onClick={e => e.stopPropagation()}>
+            <button onClick={() => setOpen(false)} aria-label="Close" style={{ position: 'absolute', top: 10, right: 14, background: 'none', border: 'none', fontSize: 26, cursor: 'pointer', color: '#5A554E' }}>×</button>
+            {msg === 'success' ? (
+              <>
+                <h3 className="t3">You&apos;re on the list.</h3>
+                <p className="p sm">We&apos;ll be in touch when doors open. Keep doing the work in the meantime.</p>
+              </>
+            ) : (
+              <form onSubmit={submit} className="stack s16">
+                <h3 className="t3">Join the Waitlist</h3>
+                <p className="p sm">Be first to know when Know Your North opens.</p>
+                <div className="field">
+                  <label htmlFor="wl-email">Email</label>
+                  <input id="wl-email" type="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="Enter your email" />
+                </div>
+                <div className="row"><button type="submit" className="btn clay" disabled={busy}>{busy ? 'Submitting...' : 'Join the Waitlist'}</button></div>
+                {msg && <p className="p xs">{msg}</p>}
+              </form>
+            )}
+          </div>
+        </div>
+      )}
+    </>
   )
 }

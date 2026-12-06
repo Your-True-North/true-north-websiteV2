@@ -1,968 +1,105 @@
-'use client'
+import { Page, Hero, Section, Lined, Numbered } from '@/app/components/tn/ui'
+import { WaitlistButton } from '@/app/components/tn/Interactive'
 
-import CircleCalendarTeaser from './components/CircleCalendarTeaser'
-import { useState, useEffect } from 'react'
-import { trackEvent } from '@/app/components/GoogleAnalytics'
+const inside = [
+  { title: 'Two live deep sessions each month', body: 'Built around expansion topics that reveal the pattern underneath your decisions. You apply them to your real-life situations so the work moves you forward, as well as inward.' },
+  { title: 'Two somatic regulation sessions', body: "To help release what's been stuck and weighing you down. We build real capacity you can use." },
+  { title: 'Quarterly community goal mapping review', body: "So you know exactly where you're tightening and where you're slipping." },
+  { title: 'Exclusive supporting content', body: 'We take a holistic approach: somatics, the psyche, and grounded spiritual perspectives. Because understanding how and why you operate is one of the most powerful forms of growth.' },
+  { title: 'Private community', body: "A private community of men doing the work properly. Big egos trying to out-perform don't last long here." },
+]
 
-export default function Circle() {
-  const [isMobile, setIsMobile] = useState(false)
-  const [email, setEmail] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [message, setMessage] = useState('')
-  const [pricingPlan, setPricingPlan] = useState('yearly')
-  const [showWaitlistPopup, setShowWaitlistPopup] = useState(false)
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768)
-    }
+const how = [
+  { title: 'See it.', body: "Catch the pattern that is running while understanding what's underneath it." },
+  { title: 'Regulate it.', body: "Your body still holds what the mind doesn't want to deal with. We release what's been stored over the years and build the capacity to hold pressure without reverting, through breathwork, somatic work and practical tools that stop the spiral before it starts." },
+  { title: 'Become it.', body: 'Who does your goal require you to be? We close that gap. This cycle repeats, applied to real situations, until the old programme loses its grip and we rewrite a new one.' },
+  { title: 'Nothing to perform', body: "There's no small talk and nothing to prove, just men doing the real work, quietly and consistently." },
+  { title: 'Coming back to yourself', body: 'The work brings you back to who you are underneath the survival, the pain and the patterns.' },
+  { title: 'Nothing to fix', body: "You're here to return to what has always been underneath, waiting to be remembered." },
+]
 
-    checkMobile()
-    window.addEventListener('resize', checkMobile)
-
-    return () => window.removeEventListener('resize', checkMobile)
-  }, [])
-
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setMessage('')
-
-    try {
-      const response = await fetch('/api/convertkit/waitlist', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email }),
-      })
-
-      const data = await response.json()
-
-      if (response.ok) {
-        trackEvent('cor_waitlist_join')
-
-        setMessage('success')
-      } else {
-        setMessage(data.error || 'Something went wrong. Please try again.')
-      }
-    } catch (error) {
-      setMessage('Connection error. Please try again.')
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
-
+export default function KnowYourNorth() {
   return (
-    <>
-      <main style={{ position: 'relative' }}>
-        {/* HERO SECTION */}
-        <section style={{
-          position: 'relative',
-          width: '100%',
-          minHeight: isMobile ? '100vh' : '90vh',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          textAlign: 'center',
-          padding: isMobile ? '8rem 1.5rem 5rem' : '10rem 2rem 6rem',
-        }}>
-          {/* Faint background logo */}
-          <img
-            src="/kyn-stacked-white.png"
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: 'absolute',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: isMobile ? '320px' : '600px',
-              height: 'auto',
-              opacity: 0.12,
-              pointerEvents: 'none',
-              userSelect: 'none',
-              zIndex: 0,
-            }}
-          />
+    <Page>
+      <Hero kicker="Know Your North" title={<>Drown out the noise.<br />Find your direction.</>}
+        sub="For men who've completed The MAP and want to keep going with other men."
+        photo="/brand/silhouette.jpg" pos="62% 45%" phonePos="66% center">
+        <div className="row"><WaitlistButton kind="paper" /></div>
+      </Hero>
 
-          <div style={{ maxWidth: '700px', position: 'relative', zIndex: 1 }}>
-            <p style={{
-              fontSize: isMobile ? '1rem' : '1.1rem',
-              fontWeight: 400,
-              color: 'rgba(255, 255, 255, 0.6)',
-              marginBottom: '1.5rem',
-              lineHeight: '1.4',
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-            }}>
-              Know Your North
-            </p>
-            <p style={{
-              fontFamily: "'Gambarino', Georgia, serif",
-              fontSize: isMobile ? '1.1rem' : '1.3rem',
-              fontStyle: 'italic',
-              color: 'rgba(255,255,255,0.85)',
-              marginBottom: '0.75rem',
-              letterSpacing: '-0.01em',
-            }}>
-              Drown out the noise.
-            </p>
-            <h1 style={{
-              fontFamily: "'Gambarino', Georgia, serif",
-              fontSize: isMobile ? '2.75rem' : 'clamp(3rem, 7vw, 5rem)',
-              color: '#ffffff',
-              lineHeight: 1.1,
-              fontWeight: 400,
-              letterSpacing: '-0.02em',
-              marginBottom: '2rem',
-            }}>
-              Find your direction.
-            </h1>
-          </div>
-        </section>
-
-        <div style={{
-          maxWidth: '1100px',
-          margin: '0 auto',
-          padding: isMobile ? '0 1.5rem' : '0 2rem'
-        }}>
-
-          {/* ORIGIN STORY SECTION */}
-          <section style={{ padding: isMobile ? '4rem 0' : '6rem 0' }}>
-            <div style={{ maxWidth: '800px' }}>
-              {[
-                'I believe, I feel, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning. Underneath everything we were told to be.',
-                'And that\'s real. That matters.',
-                'But I\'ve come to see that there\'s something we need before that.',
-              ].map((para, i) => (
-                <p key={i} style={{
-                  fontSize: isMobile ? '1.1rem' : '1.2rem',
-                  color: 'rgba(255, 255, 255, 0.85)',
-                  lineHeight: '1.8',
-                  marginBottom: '2rem',
-                  fontWeight: '300'
-                }}>{para}</p>
-              ))}
-
-              <p style={{
-                fontFamily: "'Gambarino', Georgia, serif",
-                fontSize: isMobile ? '2.5rem' : '3.5rem',
-                color: '#ffffff',
-                lineHeight: '1.1',
-                fontWeight: 400,
-                letterSpacing: '-0.02em',
-                margin: '2.5rem 0',
-              }}>
-                Direction.
-              </p>
-
-              {[
-                'Knowing where we\'re going. And being able to navigate the obstacles that stand between here and there.',
-                'Because here\'s what I know about men: when we have clear direction, everything changes. The overwhelm softens. The anxiety loses its grip. The uncertainty stops feeling like a threat and starts feeling like a road.',
-                'Know Your North is a community built for that.',
-              ].map((para, i) => (
-                <p key={i} style={{
-                  fontSize: isMobile ? '1.1rem' : '1.2rem',
-                  color: i === 2 ? '#ffffff' : 'rgba(255, 255, 255, 0.85)',
-                  lineHeight: '1.8',
-                  marginBottom: '2rem',
-                  fontWeight: i === 3 ? '400' : '300'
-                }}>{para}</p>
-              ))}
-
-              <p style={{
-                fontSize: isMobile ? '1.2rem' : '1.4rem',
-                color: '#9bc4b8',
-                lineHeight: '1.7',
-                fontWeight: '300',
-                marginTop: '1rem'
-              }}>
-                For finding alignment with where you're supposed to be going. And then actually going there.
-              </p>
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* MASON'S STORY SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0' : '5rem 0'
-          }}>
-            <div style={{
-              maxWidth: '800px',
-              padding: isMobile ? '2rem 1.5rem' : '3rem 2.5rem',
-              background: 'rgba(255, 255, 255, 0.03)',
-              borderRadius: '3px',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
-              borderLeft: '3px solid rgba(155, 196, 184, 0.6)'
-            }}>
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: 'rgba(255, 255, 255, 0.85)',
-                lineHeight: '1.9',
-                marginBottom: '1.5rem',
-                fontWeight: '300'
-              }}>
-                I'm True. And I'm not standing outside this work looking in.
-              </p>
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: 'rgba(255, 255, 255, 0.85)',
-                lineHeight: '1.9',
-                marginBottom: '1.5rem',
-                fontWeight: '300'
-              }}>
-                I spent years in the same cycle, and still have my moments. Two steps forward, one back. Building things and burning them. Knowing what I was doing and doing it anyway. The pattern expressed itself in many ways: from procrastination through to violence, addiction, and a level of self-destruction.
-              </p>
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: '#ffffff',
-                lineHeight: '1.9',
-                fontWeight: '400'
-              }}>
-                What changed wasn't a book or a single breakthrough moment. It was sustained, structured work designed to get underneath the story you tell yourself and work with what's actually stored in the body.
-              </p>
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* WHAT YOU GET SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0' : '5rem 0'
-          }}>
-            <h2 style={{
-              fontSize: isMobile ? '1.8rem' : '2.5rem',
-              color: '#ffffff',
-              fontWeight: '300',
-              marginBottom: '1.5rem',
-              letterSpacing: '-0.01em'
-            }}>
-              What's inside.
-            </h2>
-
-            <p style={{
-              fontSize: isMobile ? '1.1rem' : '1.2rem',
-              color: 'rgba(255, 255, 255, 0.7)',
-              marginBottom: '3rem',
-              lineHeight: '1.6',
-              fontWeight: '300'
-            }}>
-              This isn't random conversation. This work follows a clear path. Nervous system work. Body work. Real change from the inside out.
-            </p>
-
-            <div style={{
-              display: 'grid',
-              gap: isMobile ? '2rem' : '2.5rem'
-            }}>
-              {[
-                {
-                  title: 'Two live deep sessions each month',
-                  desc: "Built around expansion topics that reveal the pattern underneath your decisions. You apply them to your real-life situations so the work moves you forward, not just inward."
-                },
-                {
-                  title: 'Two somatic regulation sessions',
-                  desc: "To help release what's been stuck and weighing you down. We build actual capacity, not just insight."
-                },
-                {
-                  title: 'Quarterly community goal mapping review',
-                  desc: "So you know exactly where you're tightening and where you're slipping."
-                },
-                {
-                  title: 'Exclusive supporting content',
-                  desc: 'We take a holistic approach: somatics, the psyche, and grounded spiritual perspectives. Because understanding how and why you operate is one of the most powerful forms of growth.'
-                },
-                {
-                  title: 'Private community',
-                  desc: 'A private community of men doing the work properly. Not a place for big egos trying to out-perform.'
-                }
-              ].map((item, i) => (
-                <div key={i} style={{
-                  display: 'grid',
-                  gap: '0.5rem'
-                }}>
-                  <h3 style={{
-                    fontSize: isMobile ? '1.1rem' : '1.2rem',
-                    color: '#ffffff',
-                    fontWeight: '500',
-                    margin: 0
-                  }}>
-                    {item.title}
-                  </h3>
-                  <p style={{
-                    fontSize: isMobile ? '0.95rem' : '1rem',
-                    color: 'rgba(255, 255, 255, 0.65)',
-                    lineHeight: '1.6',
-                    fontWeight: '300',
-                    margin: 0
-                  }}>
-                    {item.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* DIFFERENTIATOR SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0' : '5rem 0'
-          }}>
-            <h2 style={{
-              fontSize: isMobile ? '1.8rem' : '2.5rem',
-              color: '#ffffff',
-              fontWeight: '300',
-              marginBottom: '2rem',
-              letterSpacing: '-0.01em'
-            }}>
-              This isn't another membership.
-            </h2>
-
-            <div style={{
-              maxWidth: '800px'
-            }}>
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: 'rgba(255, 255, 255, 0.85)',
-                lineHeight: '1.8',
-                marginBottom: '2rem',
-                fontWeight: '300'
-              }}>
-                You're currently running old code that was written long before you were old enough to question it. When this code continues to run unchecked, it shapes your relationships, your opportunities, and your ability to hold what you build.
-              </p>
-
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: '#ffffff',
-                lineHeight: '1.8',
-                marginBottom: '2rem',
-                fontWeight: '400'
-              }}>
-                When the code is interrupted, something changes.
-              </p>
-
-              {[
-                "You stop sabotaging the very thing you say you want.",
-                "You respond instead of react.",
-                "You stay steady when things don't go your way.",
-                "You make decisions without second-guessing yourself afterwards.",
-              ].map((line, i) => (
-                <div key={i} style={{ borderLeft: '3px solid rgba(155,196,184,0.6)', paddingLeft: '1.25rem', marginBottom: '1rem' }}>
-                  <p style={{ fontSize: isMobile ? '1rem' : '1.1rem', color: 'rgba(255,255,255,0.85)', lineHeight: '1.7', fontWeight: '300' }}>{line}</p>
-                </div>
-              ))}
-
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: '#ffffff',
-                lineHeight: '1.8',
-                marginTop: '2rem',
-                fontWeight: '400'
-              }}>
-                When you enter KYN, you will feel shifts within weeks. And within your first 30 days, you will identify a pattern that has been influencing your decisions for years.
-              </p>
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* CORE PRINCIPLES SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0' : '5rem 0'
-          }}>
-            <h2 style={{
-              fontSize: isMobile ? '1.8rem' : '2.5rem',
-              color: '#ffffff',
-              fontWeight: '300',
-              marginBottom: '3rem',
-              letterSpacing: '-0.01em'
-            }}>
-              How we work.
-            </h2>
-
-            <div style={{
-              display: isMobile ? 'flex' : 'grid',
-              gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)',
-              gap: isMobile ? '1.5rem' : '2rem',
-              overflowX: isMobile ? 'auto' : 'visible',
-              scrollSnapType: isMobile ? 'x mandatory' : 'none',
-              WebkitOverflowScrolling: 'touch',
-              paddingBottom: isMobile ? '1rem' : '0'
-            }}>
-              {[
-                {
-                  num: '01',
-                  title: 'See it.',
-                  desc: "Catch the pattern that is running while understanding what's underneath it."
-                },
-                {
-                  num: '02',
-                  title: 'Regulate it.',
-                  desc: "Your body still holds what the mind doesn't want to deal with. We release what's been stored over the years and build the capacity to hold pressure without reverting. Breathwork. Somatic work. Practical tools that stop the spiral before it starts."
-                },
-                {
-                  num: '03',
-                  title: 'Become it.',
-                  desc: "Who does your goal require you to be? We close that gap. This cycle repeats, applied to real situations, until the old programme loses its grip and we rewrite a new one."
-                },
-                {
-                  num: '04',
-                  title: "No performance",
-                  desc: 'No small talk. No proving yourself. Just people doing the real work, quietly and consistently.'
-                },
-                {
-                  num: '05',
-                  title: 'Return, not reinvention',
-                  desc: "This is not about becoming someone new. It is about coming back to who you are underneath the survival, the pain, and the patterns."
-                },
-                {
-                  num: '06',
-                  title: "You are not here to be fixed",
-                  desc: "You are here to return to what has always been underneath. Waiting to be remembered."
-                }
-              ].map((principle, i) => (
-                <div key={i} style={{
-                  minWidth: isMobile ? '85%' : 'auto',
-                  scrollSnapAlign: isMobile ? 'start' : 'none',
-                  padding: isMobile ? '2rem 1.5rem' : '2.5rem 2rem',
-                  background: 'rgba(255, 255, 255, 0.02)',
-                  borderRadius: '3px',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                  transition: 'all 0.3s ease'
-                }}>
-                  <div style={{
-                    fontSize: '0.75rem',
-                    color: 'rgba(255, 255, 255, 0.4)',
-                    marginBottom: '1rem',
-                    fontWeight: '500',
-                    letterSpacing: '0.1em'
-                  }}>
-                    {principle.num}
-                  </div>
-                  <h3 style={{
-                    fontSize: isMobile ? '1.2rem' : '1.3rem',
-                    color: '#ffffff',
-                    fontWeight: '400',
-                    marginBottom: '0.8rem'
-                  }}>
-                    {principle.title}
-                  </h3>
-                  <p style={{
-                    fontSize: isMobile ? '0.95rem' : '1rem',
-                    color: 'rgba(255, 255, 255, 0.65)',
-                    lineHeight: '1.6',
-                    fontWeight: '300',
-                    margin: 0
-                  }}>
-                    {principle.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* SOCIAL PROOF SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0' : '5rem 0'
-          }}>
-            <div style={{ maxWidth: '800px' }}>
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.25rem',
-                color: '#ffffff',
-                lineHeight: '1.8',
-                marginBottom: '2.5rem',
-                fontWeight: '400'
-              }}>
-                Here's what I've learned about doing this work in a container.
-              </p>
-
-              <p style={{
-                fontSize: isMobile ? '1.1rem' : '1.2rem',
-                color: 'rgba(255, 255, 255, 0.85)',
-                lineHeight: '1.8',
-                marginBottom: '2rem',
-                fontWeight: '300'
-              }}>
-                I've sat in rooms with men I'd never normally meet. Entrepreneurs, other coaches, business owners. Men who seem like they have it together. And I found they were all running the same patterns I was, just dressed differently.
-              </p>
-
-              {[
-                'Hearing another man describe his fear of success made me see my own fear of failure.',
-                'Watching someone else catch their sabotage mid-sentence gave me the language to catch mine.',
-                "And knowing I wasn't the only one, and I wasn't behind, kept me showing up when the work got hard.",
-              ].map((line, i) => (
-                <div key={i} style={{ borderLeft: '3px solid rgba(155,196,184,0.6)', paddingLeft: '1.25rem', marginBottom: '1.25rem' }}>
-                  <p style={{
-                    fontSize: isMobile ? '1rem' : '1.1rem',
-                    color: 'rgba(255, 255, 255, 0.85)',
-                    lineHeight: '1.7',
-                    fontWeight: '300'
-                  }}>{line}</p>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* PRICING SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0 4rem' : '5rem 0 6rem',
-            textAlign: 'center'
-          }}>
-            <CircleCalendarTeaser />
-
-            <h2 style={{
-              fontSize: isMobile ? '1.8rem' : '2.5rem',
-              color: '#ffffff',
-              fontWeight: '300',
-              marginBottom: '1rem',
-              letterSpacing: '-0.01em'
-            }}>
-              Join KYN.
-            </h2>
-
-            <p style={{
-              fontSize: isMobile ? '1.05rem' : '1.15rem',
-              color: 'rgba(255, 255, 255, 0.7)',
-              marginBottom: '3rem',
-              lineHeight: '1.6',
-              fontWeight: '300',
-              maxWidth: '600px',
-              margin: '0 auto 3rem'
-            }}>
-              Find your direction. Drown out the noise. KYN is where you get clear on who you are and razor focused on where you're going.
-            </p>
-
-            <div style={{
-              display: 'inline-flex',
-              gap: '0.5rem',
-              padding: '0.3rem',
-              background: 'rgba(0, 0, 0, 0.3)',
-              borderRadius: '3px',
-              marginBottom: '2.5rem',
-              border: '1px solid rgba(255, 255, 255, 0.1)'
-            }}>
-              <button
-                onClick={() => setPricingPlan('monthly')}
-                style={{
-                  padding: isMobile ? '0.6rem 1.5rem' : '0.7rem 2rem',
-                  background: pricingPlan === 'monthly' ? 'rgba(255, 255, 255, 0.95)' : 'transparent',
-                  color: pricingPlan === 'monthly' ? '#000' : 'rgba(255, 255, 255, 0.7)',
-                  border: 'none',
-                  borderRadius: '3px',
-                  fontSize: '0.9rem',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  letterSpacing: '0.02em'
-                }}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setPricingPlan('yearly')}
-                style={{
-                  padding: isMobile ? '0.6rem 1.5rem' : '0.7rem 2rem',
-                  background: pricingPlan === 'yearly' ? 'rgba(255, 255, 255, 0.95)' : 'transparent',
-                  color: pricingPlan === 'yearly' ? '#000' : 'rgba(255, 255, 255, 0.7)',
-                  border: 'none',
-                  borderRadius: '3px',
-                  fontSize: '0.9rem',
-                  fontWeight: '600',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                  position: 'relative',
-                  letterSpacing: '0.02em'
-                }}
-              >
-                Yearly
-                <span style={{
-                  position: 'absolute',
-                  top: '-6px',
-                  right: '-6px',
-                  background: '#4ade80',
-                  color: '#000',
-                  fontSize: '0.6rem',
-                  padding: '2px 5px',
-                  borderRadius: '2px',
-                  fontWeight: '700',
-                  letterSpacing: '0.03em'
-                }}>
-                  SAVE £150
-                </span>
-              </button>
-            </div>
-
-            <div style={{
-              marginBottom: '2.5rem'
-            }}>
-              {pricingPlan === 'monthly' ? (
-                <>
-                  <div style={{
-                    fontSize: isMobile ? '3.5rem' : '4.5rem',
-                    fontWeight: '300',
-                    color: '#ffffff',
-                    lineHeight: '1',
-                    marginBottom: '0.5rem'
-                  }}>
-                    £50
-                    <span style={{
-                      fontSize: isMobile ? '1.3rem' : '1.5rem',
-                      color: 'rgba(255, 255, 255, 0.6)',
-                      fontWeight: '300'
-                    }}>
-                      /month
-                    </span>
-                  </div>
-                  <p style={{
-                    fontSize: '0.9rem',
-                    color: 'rgba(255, 255, 255, 0.5)',
-                    fontWeight: '300'
-                  }}>
-                    Cancel anytime
-                  </p>
-                </>
-              ) : (
-                <>
-                  <div style={{
-                    fontSize: isMobile ? '3.5rem' : '4.5rem',
-                    fontWeight: '300',
-                    color: '#ffffff',
-                    lineHeight: '1',
-                    marginBottom: '0.5rem'
-                  }}>
-                    £450
-                    <span style={{
-                      fontSize: isMobile ? '1.3rem' : '1.5rem',
-                      color: 'rgba(255, 255, 255, 0.6)',
-                      fontWeight: '300'
-                    }}>
-                      /year
-                    </span>
-                  </div>
-                  <p style={{
-                    fontSize: '1rem',
-                    color: '#4ade80',
-                    fontWeight: '500',
-                    marginBottom: '0.3rem'
-                  }}>
-                    Save £150
-                  </p>
-                  <p style={{
-                    fontSize: '0.9rem',
-                    color: 'rgba(255, 255, 255, 0.5)',
-                    fontWeight: '300'
-                  }}>
-                    Just £37.50/month
-                  </p>
-                </>
-              )}
-            </div>
-
-            <button
-              onClick={() => setShowWaitlistPopup(true)}
-              style={{
-                padding: isMobile ? '1.2rem 2.5rem' : '1.3rem 3rem',
-                background: '#ffffff',
-                color: '#000',
-                border: 'none',
-                borderRadius: '3px',
-                fontSize: isMobile ? '1rem' : '1.1rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                letterSpacing: '0.02em',
-                marginBottom: '1.5rem'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)'
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(255, 255, 255, 0.2)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              Join the Waitlist
-            </button>
-
-            <p style={{
-              fontSize: '0.85rem',
-              color: 'rgba(255, 255, 255, 0.5)',
-              fontWeight: '300',
-              marginBottom: '2rem'
-            }}>
-              No contracts. Cancel anytime. You're in control.
-            </p>
-          </section>
-
-          <div style={{
-            height: '1px',
-            background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)',
-            margin: isMobile ? '3rem 0' : '4rem 0'
-          }} />
-
-          {/* FINAL CTA SECTION */}
-          <section style={{
-            padding: isMobile ? '3rem 0 5rem' : '5rem 0 7rem',
-            textAlign: 'center'
-          }}>
-            <h2 style={{
-              fontSize: isMobile ? '1.8rem' : '2.5rem',
-              color: '#ffffff',
-              fontWeight: '300',
-              marginBottom: '1.5rem',
-              letterSpacing: '-0.01em'
-            }}>
-              You've read this far and that means something.
-            </h2>
-
-            <p style={{
-              fontSize: isMobile ? '1.1rem' : '1.2rem',
-              color: 'rgba(255, 255, 255, 0.7)',
-              marginBottom: '2.5rem',
-              lineHeight: '1.6',
-              fontWeight: '300',
-              maxWidth: '600px',
-              margin: '0 auto 2.5rem'
-            }}>
-              Men who aren't ready close the tab in the first two minutes. You already know whether this is for you. You knew it somewhere in the first few paragraphs. What you're doing now is checking whether it's safe to trust that knowing.
-            </p>
-
-            <button
-              onClick={() => setShowWaitlistPopup(true)}
-              style={{
-                padding: isMobile ? '1.2rem 2.5rem' : '1.3rem 3rem',
-                background: '#ffffff',
-                color: '#000',
-                border: 'none',
-                borderRadius: '3px',
-                fontSize: isMobile ? '1rem' : '1.1rem',
-                fontWeight: '600',
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-                letterSpacing: '0.02em'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.transform = 'translateY(-1px)'
-                e.currentTarget.style.boxShadow = '0 4px 12px rgba(255, 255, 255, 0.2)'
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.transform = 'translateY(0)'
-                e.currentTarget.style.boxShadow = 'none'
-              }}
-            >
-              Join the Waitlist
-            </button>
-          </section>
-
+      <Section width="narrow">
+        <div className="stack">
+          <p className="p">I believe, I feel, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning. Underneath everything we were told to be.</p>
+          <p className="p">And that&apos;s real. That matters.</p>
+          <p className="p">But I&apos;ve come to see that there&apos;s something we need before that.</p>
+          <p className="p strong">Direction. Knowing where we&apos;re going. And being able to navigate the obstacles that stand between here and there.</p>
+          <p className="p">Because here&apos;s what I know about men: when we have clear direction, everything changes. The overwhelm softens. The anxiety loses its grip. The uncertainty stops feeling like a threat and starts feeling like a road.</p>
+          <p className="p">Know Your North is a community built for that.</p>
+          <p className="p strong">For finding alignment with where you&apos;re supposed to be going. And then actually going there.</p>
         </div>
-      </main>
+      </Section>
 
-      {showWaitlistPopup && (
-        <div
-          onClick={() => setShowWaitlistPopup(false)}
-          style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            width: '100%',
-            height: '100%',
-            background: 'rgba(0, 0, 0, 0.9)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 9999,
-            padding: '1.5rem',
-            backdropFilter: 'blur(4px)'
-          }}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              background: 'linear-gradient(135deg, rgba(10, 10, 11, 0.95), rgba(20, 20, 22, 0.95))',
-              padding: isMobile ? '2.5rem 2rem' : '3rem 2.5rem',
-              borderRadius: '3px',
-              border: '1px solid rgba(255, 255, 255, 0.15)',
-              maxWidth: '480px',
-              width: '100%',
-              position: 'relative'
-            }}
-          >
-            <button
-              onClick={() => setShowWaitlistPopup(false)}
-              style={{
-                position: 'absolute',
-                top: '1.2rem',
-                right: '1.2rem',
-                background: 'transparent',
-                border: 'none',
-                color: 'rgba(255, 255, 255, 0.5)',
-                fontSize: '1.5rem',
-                cursor: 'pointer',
-                padding: '0.3rem',
-                lineHeight: '1',
-                transition: 'color 0.2s ease'
-              }}
-              onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.9)'}
-              onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.5)'}
-            >
-              ×
-            </button>
+      <Section bg="sand" width="narrow">
+        <div className="stack">
+          <h3 className="t3">I&apos;m True, and I&apos;m in this work with you.</h3>
+          <p className="p">I spent years in the same cycle, and still have my moments. Two steps forward, one back. Building things and burning them. Knowing what I was doing and doing it anyway. The pattern expressed itself in many ways: from procrastination through to violence, addiction, and a level of self-destruction.</p>
+          <p className="p">What changed me was sustained, structured work designed to get underneath the story you tell yourself and work with what&apos;s actually stored in the body.</p>
+        </div>
+      </Section>
 
-            {message === 'success' ? (
-              <div style={{ textAlign: 'center' }}>
-                <p style={{ fontSize: '1.4rem', fontWeight: '400', color: '#ffffff', marginBottom: '0.75rem' }}>
-                  You're on the list.
-                </p>
-                <p style={{ fontSize: '0.95rem', color: 'rgba(255,255,255,0.6)', lineHeight: '1.6', fontWeight: '300' }}>
-                  We'll be in touch when doors open. Keep doing the work in the meantime.
-                </p>
-              </div>
-            ) : (
-              <>
-                <h3 style={{
-                  fontSize: isMobile ? '1.5rem' : '1.7rem',
-                  color: '#ffffff',
-                  marginBottom: '0.8rem',
-                  fontWeight: '400',
-                  letterSpacing: '-0.01em'
-                }}>
-                  Join the Waitlist
-                </h3>
+      <Section>
+        <div className="stack">
+          <h2 className="t2">What&apos;s inside.</h2>
+          <p className="p">This work follows a clear path: nervous system work and body work, so the change comes from the inside out.</p>
+        </div>
+        <div className="grid w440">
+          {inside.map(i => <div className="stack s10" key={i.title}><h3 className="t3">{i.title}</h3><p className="p sm">{i.body}</p></div>)}
+        </div>
+      </Section>
 
-                <p style={{
-                  fontSize: '0.95rem',
-                  color: 'rgba(255, 255, 255, 0.7)',
-                  marginBottom: '2rem',
-                  lineHeight: '1.5',
-                  fontWeight: '300'
-                }}>
-                  Be first to know when Know Your North opens.
-                </p>
+      <Section bg="dark" width="mid">
+        <div className="stack">
+          <h2 className="t2">Rewriting old code.</h2>
+          <p className="p">You&apos;re currently running old code that was written long before you were old enough to question it. When this code continues to run unchecked, it shapes your relationships, your opportunities, and your ability to hold what you build.</p>
+          <p className="p strong">When the code is interrupted, something changes.</p>
+        </div>
+        <Lined items={[
+          'You stop sabotaging the very thing you say you want.',
+          'You respond instead of react.',
+          "You stay steady when things don't go your way.",
+          'You make decisions without second-guessing yourself afterwards.',
+        ]} />
+      </Section>
 
-                <form onSubmit={handleSubmit} style={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '1rem'
-                }}>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    required
-                    style={{
-                      padding: '1rem',
-                      fontSize: '1rem',
-                      borderRadius: '3px',
-                      border: '1px solid rgba(255, 255, 255, 0.15)',
-                      background: 'rgba(255, 255, 255, 0.05)',
-                      color: '#ffffff',
-                      outline: 'none',
-                      transition: 'all 0.2s ease',
-                      fontWeight: '300'
-                    }}
-                    onFocus={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.3)'
-                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'
-                    }}
-                    onBlur={(e) => {
-                      e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.15)'
-                      e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)'
-                    }}
-                  />
+      <Section>
+        <h2 className="t2">How we work.</h2>
+        <div className="grid"><Numbered items={how} /></div>
+      </Section>
 
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    style={{
-                      padding: '1.1rem',
-                      background: isSubmitting ? 'rgba(255, 255, 255, 0.5)' : '#ffffff',
-                      color: '#000',
-                      border: 'none',
-                      fontWeight: '600',
-                      borderRadius: '3px',
-                      fontSize: '1rem',
-                      cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                      transition: 'all 0.2s ease',
-                      letterSpacing: '0.02em'
-                    }}
-                    onMouseEnter={(e) => { if (!isSubmitting) e.currentTarget.style.transform = 'translateY(-1px)' }}
-                    onMouseLeave={(e) => { if (!isSubmitting) e.currentTarget.style.transform = 'translateY(0)' }}
-                  >
-                    {isSubmitting ? 'Submitting...' : 'Join the Waitlist'}
-                  </button>
+      <Section bg="sand" width="mid">
+        <div className="stack">
+          <h2 className="t2">Here&apos;s what I&apos;ve learned about doing this work in a container.</h2>
+          <p className="p">I&apos;ve sat in rooms with men I&apos;d never normally meet. Entrepreneurs, other coaches, business owners. Men who seem like they have it together. And I found they were all running the same patterns I was, just dressed differently.</p>
+        </div>
+        <Lined items={[
+          'Hearing another man describe his fear of success made me see my own fear of failure.',
+          'Watching someone else catch their sabotage mid-sentence gave me the language to catch mine.',
+          "And knowing I wasn't the only one, and I wasn't behind, kept me showing up when the work got hard.",
+        ]} />
+      </Section>
 
-                  {message && message !== 'success' && (
-                    <p style={{
-                      textAlign: 'center',
-                      color: '#ff6b6b',
-                      fontSize: '0.85rem',
-                      marginTop: '0.5rem',
-                      fontWeight: '300'
-                    }}>
-                      {message}
-                    </p>
-                  )}
-                </form>
-              </>
-            )}
+      <section>
+        <div className="wrap center" style={{ maxWidth: 640 }}>
+          <h2 className="t2">Join KYN.</h2>
+          <p className="p">For men who&apos;ve completed The MAP. KYN is where you get clear on who you are and razor focused on where you&apos;re going.</p>
+          <div className="tn-card sand" style={{ padding: 44, width: '100%', alignItems: 'center' }}>
+            <p className="p strong" style={{ fontSize: 34 }}>£25/month</p>
+            <p className="p">Founding membership. Fixed for life for founding members.</p>
+            <div className="row"><WaitlistButton /></div>
+            <p className="p xs">No contracts. Cancel anytime. You&apos;re in control.</p>
           </div>
         </div>
-      )}
-
-      <style jsx>{`
-        input::placeholder {
-          color: rgba(255, 255, 255, 0.4);
-        }
-
-        @media (hover: hover) {
-          button:not(:disabled):hover {
-            transform: scale(1.01);
-          }
-        }
-
-        @media (hover: none) {
-          button:active {
-            transform: scale(0.98);
-          }
-        }
-
-        div::-webkit-scrollbar {
-          display: none;
-        }
-      `}</style>
-    </>
+      </section>
+    </Page>
   )
 }
