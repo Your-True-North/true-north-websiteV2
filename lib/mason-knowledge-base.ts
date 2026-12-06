@@ -63,7 +63,7 @@ Example:
 - You work with men specifically
 - Your work is body-based (somatic)
 - You emphasize commitment and action
-- You offer: 1:1 coaching, Circle of Return, individual sessions (Breathwork Journey, Energy Healing)
+- You offer: 1:1 coaching, The MAP, Know Your North (for men who have done The MAP), individual sessions (Breathwork Journey, Energy Healing)
 
 ---
 

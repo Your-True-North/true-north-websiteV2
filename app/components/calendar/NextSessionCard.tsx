@@ -163,12 +163,12 @@ export default function NextSessionCard({ showDateTime = true }: { showDateTime?
 
     const icsContent = `BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//True North//Circle of Return//EN
+PRODID:-//True North//Know Your North//EN
 BEGIN:VEVENT
 DTSTART:${formatDate(eventDate)}
 DTEND:${formatDate(endDate)}
 SUMMARY:${session.title}
-DESCRIPTION:${session.description || 'Circle of Return Session'}
+DESCRIPTION:${session.description || 'Know Your North Session'}
 LOCATION:Online
 END:VEVENT
 END:VCALENDAR`;
@@ -191,7 +191,7 @@ END:VCALENDAR`;
     };
 
     const title = encodeURIComponent(session.title);
-    const description = encodeURIComponent(session.description || 'Circle of Return Session');
+    const description = encodeURIComponent(session.description || 'Know Your North Session');
     const startDate = formatDate(eventDate);
     const endDate2 = formatDate(endDate);
 

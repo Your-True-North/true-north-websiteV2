@@ -41,12 +41,12 @@ export default function WelcomePage() {
           {/* CoR Mark */}
           <img
             src="/cor-mark-black.svg"
-            alt="Circle of Return"
+            alt="Know Your North"
             style={{ height: '72px', width: 'auto', margin: '0 auto 1.5rem', display: 'block' }}
           />
 
           <h1 style={{ fontSize: isMobile ? '1.75rem' : '2.5rem', fontWeight: 500, color: TEXT, marginBottom: '1rem', lineHeight: 1.2 }}>
-            Welcome to <span style={{ color: ACCENT }}>Circle of Return</span>
+            Welcome to <span style={{ color: ACCENT }}>Know Your North</span>
           </h1>
 
           <p style={{ fontSize: '1.125rem', color: MUTED, marginBottom: '2.5rem', lineHeight: 1.6 }}>

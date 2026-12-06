@@ -285,8 +285,7 @@ export default function FoundingMembersPage() {
             <Label>Why Know Your North</Label>
 
             {[
-              'A while back, I created a community called the Circle of Return.',
-              'I called it that because I believe, no, I feel down to my core, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning of everything we were told to be.',
+              'I believe, no, I feel down to my core, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning of everything we were told to be.',
               'But I came to see that there\'s something we need before that.',
             ].map((para, i) => (
               <p key={i} style={{ ...BODY, marginBottom: '1.25rem' }}>{para}</p>
@@ -306,7 +305,6 @@ export default function FoundingMembersPage() {
 
             {[
               'Knowing where we\'re going, and being able to navigate the obstacles that stand between here and there.',
-              'That\'s why the Circle of Return shifted, in name and in focus, to Know Your North.',
               'I learned some stuff working with men for nearly a decade: When we have clear direction, everything changes. The overwhelm eases, the anxiety loses its grip. The uncertainty stops feeling like a threat and starts feeling like a path to follow.',
             ].map((para, i) => (
               <p key={i} style={{ ...BODY, marginBottom: '1.25rem' }}>{para}</p>

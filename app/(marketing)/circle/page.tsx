@@ -133,8 +133,7 @@ export default function Circle() {
           <section style={{ padding: isMobile ? '4rem 0' : '6rem 0' }}>
             <div style={{ maxWidth: '800px' }}>
               {[
-                'A while back, I created a community called the Circle of Return.',
-                'I called it that because I believe, I feel, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning. Underneath everything we were told to be.',
+                'I believe, I feel, that our whole purpose for being here is to reconnect with our truth. The part of us that lives underneath the conditioning. Underneath everything we were told to be.',
                 'And that\'s real. That matters.',
                 'But I\'ve come to see that there\'s something we need before that.',
               ].map((para, i) => (
@@ -161,13 +160,12 @@ export default function Circle() {
 
               {[
                 'Knowing where we\'re going. And being able to navigate the obstacles that stand between here and there.',
-                'That\'s why the Circle of Return is shifting, in name and in focus, to Know Your North.',
                 'Because here\'s what I know about men: when we have clear direction, everything changes. The overwhelm softens. The anxiety loses its grip. The uncertainty stops feeling like a threat and starts feeling like a road.',
                 'Know Your North is a community built for that.',
               ].map((para, i) => (
                 <p key={i} style={{
                   fontSize: isMobile ? '1.1rem' : '1.2rem',
-                  color: i === 3 ? '#ffffff' : 'rgba(255, 255, 255, 0.85)',
+                  color: i === 2 ? '#ffffff' : 'rgba(255, 255, 255, 0.85)',
                   lineHeight: '1.8',
                   marginBottom: '2rem',
                   fontWeight: i === 3 ? '400' : '300'

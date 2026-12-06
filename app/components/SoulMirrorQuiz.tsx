@@ -54,7 +54,7 @@ export default function SoulMirrorQuiz() {
     
     // Community for those who are isolated or prefer group support
     if (readiness === "isolated" || support_style === "community") {
-      return { path: "/circle", name: "The Circle of Return", reason: "You need brothers on this path. Community heals isolation and accelerates growth." };
+      return { path: "/circle", name: "Know Your North", reason: "You need brothers on this path. Community heals isolation and accelerates growth." };
     }
     
     // 1:1 for those who are committed and ready for intensive work

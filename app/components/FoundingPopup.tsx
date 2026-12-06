@@ -172,7 +172,7 @@ export default function FoundingPopup({ isOpen, onClose }: FoundingPopupProps) {
                 textTransform: 'uppercase', color: ACCENT,
                 marginBottom: '24px', fontFamily: BODY_FONT,
               }}>
-                The Circle of Return
+                Know Your North
               </p>
               <h1 style={{
                 fontSize: isMobile ? '40px' : '64px', fontWeight: 500,

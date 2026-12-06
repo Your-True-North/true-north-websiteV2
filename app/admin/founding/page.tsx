@@ -146,7 +146,7 @@ export default function AdminFoundingPage() {
               Founding Members
             </h1>
             <p style={{ color: '#666' }}>
-              Circle of Return - First 30
+              Know Your North - First 30
             </p>
           </div>
 

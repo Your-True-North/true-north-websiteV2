@@ -273,7 +273,7 @@ export default function AdminPage() {
             textDecoration: 'none',
             fontWeight: 600
           }}>
-            CIRCLE OF RETURN
+            KNOW YOUR NORTH
           </Link>
 
           <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>

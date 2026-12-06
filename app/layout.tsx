@@ -4,11 +4,11 @@ import GoogleAnalytics from './components/GoogleAnalytics'
 export const metadata = {
   title: 'True North | Know Your North — Mason',
   description: 'When men have clear direction, everything changes. Know Your North is a community for men who are done circling and ready to move — built around somatic work, real brotherhood, and the clarity to go where you\'re supposed to go.',
-  keywords: 'mens transformation, know your north, masculine coaching, somatic therapy, breathwork, mens community, Circle of Return, direction, clarity, mens coaching',
+  keywords: 'mens transformation, know your north, masculine coaching, somatic therapy, breathwork, mens community, direction, clarity, mens coaching',
   authors: [{ name: 'Mason - True North' }],
   icons: {
     icon: '/favicon.png',
-    apple: '/cor-app-icon.png',
+    apple: '/tn-compass-icon.png',
   },
   // Required. Without it Next emits a relative og:image URL, which most
   // crawlers cannot resolve, so no share image appears.

@@ -133,7 +133,7 @@ export default function CallsPage() {
     }
 
     const title = encodeURIComponent(event.title)
-    const description = encodeURIComponent(event.description || 'Circle of Return Live Call')
+    const description = encodeURIComponent(event.description || 'Know Your North Live Call')
     const startDate = formatDate(eventDate)
     const endDateFormatted = formatDate(endDate)
 

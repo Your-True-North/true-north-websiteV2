@@ -75,7 +75,7 @@ export async function POST(request) {
     const emailResult = await resend.emails.send({
       from: 'KYN <kyn@yourtruenorth.me>',
       to: email,
-      subject: 'Welcome to Circle of Return',
+      subject: 'Welcome to Know Your North',
       html: `
         <html>
           <head>
@@ -132,7 +132,7 @@ export async function POST(request) {
             <div class="container">
               <h1>Welcome ${name.split(' ')[0]}!</h1>
 
-              <p>Your Circle of Return account is ready.</p>
+              <p>Your Know Your North account is ready.</p>
 
               <div class="credentials">
                 <div class="credential-item">
@@ -158,7 +158,7 @@ export async function POST(request) {
       `,
       text: `Welcome ${name.split(' ')[0]}!
 
-Your Circle of Return account is ready.
+Your Know Your North account is ready.
 
 Login: https://yourtruenorth.me/auth/login
 Email: ${email}

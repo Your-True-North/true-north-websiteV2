@@ -1,7 +1,7 @@
 {
-  "name": "Circle of Return",
-  "short_name": "CoR",
-  "description": "The Circle of Return members area",
+  "name": "Know Your North",
+  "short_name": "KYN",
+  "description": "Know Your North members area",
   "start_url": "/members",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -9,7 +9,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/cor-app-icon.png",
+      "src": "/tn-compass-icon.png",
       "sizes": "any",
       "type": "image/png",
       "purpose": "any maskable"

@@ -65,7 +65,7 @@ export default function AboutCorPage() {
         {/* Section 1 */}
         <div style={{ background: 'var(--kyn-surface)', borderRadius: 'var(--kyn-r-lg)', padding: isMobile ? '20px 18px' : '28px 32px', marginBottom: '12px', border: '1px solid var(--kyn-border)', boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
           <p style={body}>
-            I built The Circle of Return because I have seen what real inner work does to a man. Not just to him, but all of his life domains.
+            I built Know Your North because I have seen what real inner work does to a man. Not just to him, but all of his life domains.
           </p>
           <p style={body}>
             The men I have worked with closely do not just become calmer, clearer or more confident. They go home differently, they father differently, they show up at work differently. The people around them feel it, and they comment on it - without being told anything has changed.

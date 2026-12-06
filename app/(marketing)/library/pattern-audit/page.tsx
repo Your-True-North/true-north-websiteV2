@@ -70,7 +70,7 @@ export default function PatternAuditPage() {
             margin: 0,
           }}
         >
-          Circle of Return · Pattern Audit
+          Know Your North · Pattern Audit
         </p>
       </div>
 

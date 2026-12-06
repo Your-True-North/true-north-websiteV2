@@ -101,7 +101,7 @@ export default function AdminLogin() {
           textAlign: 'center',
           marginBottom: '32px'
         }}>
-          Circle of Return Admin Portal
+          Know Your North Admin Portal
         </p>
 
         <form onSubmit={handleSubmit}>

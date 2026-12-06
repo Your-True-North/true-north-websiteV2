@@ -517,7 +517,7 @@ export default function Work() {
                 >
                   <option value="" style={{ background: '#1a1a1a', color: '#ffffff' }}>Select one...</option>
                   <option value="1:1 Coaching Program" style={{ background: '#1a1a1a', color: '#ffffff' }}>1:1 Coaching Program</option>
-                  <option value="Circle of Return Membership" style={{ background: '#1a1a1a', color: '#ffffff' }}>Know Your North (KYN)</option>
+                  <option value="Know Your North (KYN)" style={{ background: '#1a1a1a', color: '#ffffff' }}>Know Your North (KYN)</option>
                   <option value="Men's Container" style={{ background: '#1a1a1a', color: '#ffffff' }}>Men's Container</option>
                   {/* Individual Sessions hidden Nov 2026, restore later
                   <option value="Individual Sessions (Breathwork/Energy)" style={{ background: '#1a1a1a', color: '#ffffff' }}>Individual Sessions (Breathwork/Energy)</option> */}

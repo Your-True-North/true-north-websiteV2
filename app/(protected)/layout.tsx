@@ -6,7 +6,7 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   icons: {
     icon: '/cor-mark-black.svg',
-    apple: '/cor-app-icon.png',
+    apple: '/tn-compass-icon.png',
   },
 }
 
