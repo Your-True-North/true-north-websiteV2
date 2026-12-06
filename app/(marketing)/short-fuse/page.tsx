@@ -1,24 +1,20 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { cookies } from 'next/headers'
-import { Archivo } from 'next/font/google'
 import { query } from '@/lib/db'
 import CourseDayText from '../../components/CourseDayText'
 import { dayForKey, SHORT_FUSE_COOKIE } from '../../../lib/shortfuse-days'
 import SaveKey from './SaveKey'
-import s from '../../shortfuse/shortfuse.module.css'
-import c from './course.module.css'
+import { Page, Hero } from '@/app/components/tn/ui'
 
 export const metadata: Metadata = {
-  title: 'Short Fuse | 14 days with True North',
+  title: 'The Short Fuse | 14 days with True',
   description: 'A 14 day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond.',
 }
 
 // Reads the course straight from the database, so a Pull from ConvertKit shows here once saved
 export const dynamic = 'force-dynamic'
 
-// Same typeface as the sign-up page (/shortfuse)
-const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 interface Day {
   day: number
@@ -83,80 +79,64 @@ export default async function ShortFusePage(props: { searchParams: Promise<{ k?:
   const pad = (n: number) => String(n).padStart(2, '0')
 
   return (
-    <div className={`${archivo.variable} ${s.sf} ${c.page}`}>
+    <Page>
       {saveKey && <SaveKey shortFuseKey={linkKey} />}
-      <div className={s.wrap}>
-        <div className={s.mast}>
-          <span>Your True North</span>
-          <span>{openUpTo > 0 ? `Day ${openUpTo} of 14` : 'Free · 14 days'}</span>
-        </div>
-      </div>
-
-      <header className={`${s.wrap} ${c.head}`}>
-        <h1 className={c.sfTitle}>The Short Fuse</h1>
-        <p className={c.intro}>
-          A 14 day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond.
-        </p>
+      <Hero kicker={openUpTo > 0 ? `The Short Fuse · Day ${openUpTo} of 14` : 'Free · 14 days'} title="The Short Fuse"
+        sub="A 14 day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond."
+        photo="/brand/serious.jpg" pos="center 18%" phonePos="center top">
         {openUpTo === 0 && (
-          <p className={c.intro}>
-            Each day opens with its email. Not signed up yet? <Link href="/shortfuse">Start The Short Fuse here</Link>.
-          </p>
+          <p className="p" style={{ fontSize: 16 }}>Each day opens with its email. Not signed up yet? <Link href="/shortfuse" style={{ color: '#F3EEE6', textDecoration: 'underline' }}>Start The Short Fuse here</Link>.</p>
         )}
-      </header>
+      </Hero>
 
-      <main className={`${s.wrap} ${c.days}`}>
-        {days.map(d => d.day > openUpTo ? (
-          <div key={d.day} className={`${c.day} ${c.row} ${c.locked}`}>
-            <span className={c.num}>Day {pad(d.day)}</span>
-            <span className={c.name}>{d.title || `Day ${d.day}`}</span>
-            <span className={c.tag}><span className={c.long}>Opens with your Day {d.day} email</span><span className={c.short}>Locked</span></span>
-          </div>
-        ) : (
-          <details key={d.day} className={c.day} open={d.day === openUpTo}>
-            <summary className={c.row}>
-              <span className={c.num}>Day {pad(d.day)}</span>
-              <span className={c.name}>{d.title || `Day ${d.day}`}</span>
-              {d.day === openUpTo && <span className={`${c.tag} ${c.today}`}>Today</span>}
-              <span className={c.sign} aria-hidden="true" />
-            </summary>
-            <div className={c.body}>
-              {d.youtube_id && (
-                <div className={c.video}>
-                  <iframe
-                    src={`https://www.youtube.com/embed/${d.youtube_id}?rel=0&modestbranding=1&playsinline=1`}
-                    title={`Short Fuse Day ${d.day}: ${d.title}`}
-                    loading="lazy"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                  />
-                </div>
-              )}
-              <div className={c.text}>
-                <CourseDayText body={d.body || ''} title={d.title} />
-                {d.pdf_url && (
-                  <a href={d.pdf_url} target="_blank" rel="noopener noreferrer">Open the worksheet</a>
-                )}
+      <section>
+        <div className="wrap mid" style={{ gap: 0 }}>
+          {days.map(d => d.day > openUpTo ? (
+            <div key={d.day} className="sf-day sf-locked">
+              <div className="sf-row">
+                <span className="kicker">Day {pad(d.day)}</span>
+                <span className="sf-name">{d.title || `Day ${d.day}`}</span>
+                <span className="sf-tag">Opens with your Day {d.day} email</span>
               </div>
             </div>
-          </details>
-        ))}
-      </main>
-
-      <section className={`${s.navy} ${c.next}`}>
-        <div className={s.wrap}>
-          <h2 className={c.nextTitle}>Do this work with other men.</h2>
-          <p className={c.nextText}>
-            The MAP is my twelve-week programme for men carrying frustration, dissatisfaction, or a short fuse they&apos;re tired of. Men who are done reading about it. Ten men a cohort. We go into the body, find what&apos;s underneath, and let it move.
-          </p>
-          <Link href="/the-map" className={`${s.go} ${c.nextGo}`}>
-            <span>See if The MAP is for you</span><span className={s.ar} aria-hidden="true">→</span>
-          </Link>
+          ) : (
+            <details key={d.day} className="sf-day" open={d.day === openUpTo}>
+              <summary className="sf-row">
+                <span className="kicker">Day {pad(d.day)}</span>
+                <span className="sf-name">{d.title || `Day ${d.day}`}</span>
+                {d.day === openUpTo ? <span className="sf-tag sf-today">Today</span> : <span className="sf-tag">Open</span>}
+              </summary>
+              <div className="sf-body">
+                {d.youtube_id && (
+                  <div className="sf-video">
+                    <iframe
+                      src={`https://www.youtube.com/embed/${d.youtube_id}?rel=0&modestbranding=1&playsinline=1`}
+                      title={`Short Fuse Day ${d.day}: ${d.title}`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  </div>
+                )}
+                <div className="p">
+                  <CourseDayText body={d.body || ''} title={d.title} />
+                  {d.pdf_url && (
+                    <a href={d.pdf_url} target="_blank" rel="noopener noreferrer" style={{ color: '#8A4B32', fontWeight: 600 }}>Open the worksheet</a>
+                  )}
+                </div>
+              </div>
+            </details>
+          ))}
         </div>
       </section>
 
-      <footer className={s.footer}>
-        <div className={s.wrap}>Your True North · yourtruenorth.me · @your_truenorth_</div>
-      </footer>
-    </div>
+      <section className="dark">
+        <div className="wrap narrow center">
+          <h2 className="t2">Do this work with other men.</h2>
+          <p className="p">The MAP is my twelve-week programme for men carrying frustration, dissatisfaction, or a short fuse they&apos;re tired of. Men who are done reading about it. Ten men a cohort. We go into the body, find what&apos;s underneath, and let it move.</p>
+          <div className="row"><Link href="/the-map" className="btn clay">See if The MAP is for you →</Link></div>
+        </div>
+      </section>
+    </Page>
   )
 }

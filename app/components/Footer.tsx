@@ -9,7 +9,7 @@ export default function Footer() {
 
   const protectedPaths = ['/admin', '/auth', '/community', '/organisations', '/short-fuse'];
   // Pages rebuilt in the new design carry their own footer (app/components/tn).
-  const redesignedPaths = ['/', '/about', '/work', '/the-map', '/circle'];
+  const redesignedPaths = ['/', '/about', '/work', '/the-map', '/circle', '/library', '/contact'];
   const shouldHideFooter = protectedPaths.some(path => pathname?.startsWith(path)) || redesignedPaths.includes(pathname || '');
 
   return (
