@@ -43,7 +43,7 @@ export default function Contact() {
 
     if (typeof window !== 'undefined' && window.Calendly) {
       window.Calendly.initPopupWidget({
-        url: 'https://calendly.com/callwithmason/introduction',
+        url: 'https://calendly.com/callwithmason/shift-elevate-application-call-clone',
         prefill: {
           name: formData.name,
           email: formData.email,
@@ -55,7 +55,7 @@ export default function Contact() {
       })
     } else {
       // Fallback: open Calendly in new tab if popup script not loaded
-      const baseUrl = 'https://calendly.com/callwithmason/introduction'
+      const baseUrl = 'https://calendly.com/callwithmason/shift-elevate-application-call-clone'
       const params = new URLSearchParams()
       if (formData.name) params.append('name', formData.name)
       if (formData.email) params.append('email', formData.email)

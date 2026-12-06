@@ -37,7 +37,7 @@ export default function Work() {
     trackEvent('mens_anger_programme_click')
     if (typeof window !== 'undefined' && (window as any).Calendly) {
       ;(window as any).Calendly.initPopupWidget({
-        url: 'https://calendly.com/callwithmason/introduction',
+        url: 'https://calendly.com/callwithmason/shift-elevate-application-call-clone',
         prefill: {
           name: mensAngerFormData.name,
           email: mensAngerFormData.email,
@@ -48,7 +48,7 @@ export default function Work() {
         }
       })
     } else {
-      window.open('https://calendly.com/callwithmason/introduction', '_blank')
+      window.open('https://calendly.com/callwithmason/shift-elevate-application-call-clone', '_blank')
     }
     setShowMensAngerForm(false)
   }
@@ -278,14 +278,14 @@ export default function Work() {
     trackEvent('book_discovery_call', {
       value: 5
     })
-    window.open('https://calendly.com/callwithmason/introduction', '_blank')
+    window.open('https://calendly.com/callwithmason/shift-elevate-application-call-clone', '_blank')
   }
 
   const handleSkipToBooking = () => {
     trackEvent('book_discovery_call', {
       value: 5
     })
-    window.open('https://calendly.com/callwithmason/introduction', '_blank')
+    window.open('https://calendly.com/callwithmason/shift-elevate-application-call-clone', '_blank')
   }
 
   const closeVSL = () => {
