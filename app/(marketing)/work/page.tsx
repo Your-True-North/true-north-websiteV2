@@ -1,5 +1,5 @@
 import { Page, Hero, Section, Btn, Numbered, CALL_1TO1 } from '@/app/components/tn/ui'
-import { PlayButton } from '@/app/components/tn/Interactive'
+import { PlayButton, BookButton } from '@/app/components/tn/Interactive'
 
 const Facts = ({ items }: { items: string[] }) => (
   <div className="facts">{items.map(i => <span key={i}>{i}</span>)}</div>
@@ -31,7 +31,7 @@ export default function WorkWithMe() {
           </div>
           <p className="quote">&ldquo;This is high-level, high-impact intensive work for those who are serious about change.&rdquo;</p>
           <div className="row">
-            <Btn href={CALL_1TO1} kind="clay">Book your discovery call</Btn>
+            <BookButton url={CALL_1TO1}>Book your discovery call</BookButton>
             <PlayButton id="-k7UOEJf9wM" label="Watch Alex's story" />
           </div>
         </div>
@@ -57,13 +57,13 @@ export default function WorkWithMe() {
             <h3 className="t3">Deep Release Breathwork Journey</h3>
             <Facts items={['120 minutes', '£120', 'Zoom or London']} />
             <p className="p sm">Deep somatic release and spiritual awakening, through conscious breathing and energy work.</p>
-            <div className="row"><Btn href="https://calendly.com/callwithmason/breathwork-journey" kind="line">Book now</Btn></div>
+            <div className="row"><BookButton url="https://calendly.com/callwithmason/breathwork-journey" kind="line">Book now</BookButton></div>
           </div>
           <div className="tn-card sand">
             <h3 className="t3">Energy Healing Experience</h3>
             <Facts items={['90 minutes', '£90', 'Zoom or London']} />
             <p className="p sm">Deep energetic clearing and spiritual realignment. Reiki-based healing that works with your body&apos;s natural energy systems.</p>
-            <div className="row"><Btn href="https://calendly.com/callwithmason/energy-healing-experience" kind="line">Book now</Btn></div>
+            <div className="row"><BookButton url="https://calendly.com/callwithmason/energy-healing-experience" kind="line">Book now</BookButton></div>
           </div>
         </div>
       </Section>

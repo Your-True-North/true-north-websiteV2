@@ -129,3 +129,32 @@ export function WaitlistButton({ kind = 'clay', label = 'Join the Waitlist' }: {
     </>
   )
 }
+
+/** Booking button: opens the Calendly page over the site (pop-up), so the visitor never leaves. Falls back to a new tab. */
+export function BookButton({ url, kind = 'clay', children }: { url: string; kind?: 'clay' | 'paper' | 'ink' | 'line' | 'linelight'; children: React.ReactNode }) {
+  const ensure = () => {
+    if (typeof document === 'undefined') return
+    if (!document.getElementById('calendly-css')) {
+      const l = document.createElement('link'); l.id = 'calendly-css'; l.rel = 'stylesheet'
+      l.href = 'https://assets.calendly.com/assets/external/widget.css'; document.head.appendChild(l)
+    }
+    if (!document.getElementById('calendly-js')) {
+      const s = document.createElement('script'); s.id = 'calendly-js'; s.async = true
+      s.src = 'https://assets.calendly.com/assets/external/widget.js'; document.body.appendChild(s)
+    }
+  }
+  const open = (e: React.MouseEvent) => {
+    e.preventDefault()
+    try { (window as any).gtag?.('event', 'book_call_click', { url }) } catch {}
+    const w = window as any
+    if (w.Calendly?.initPopupWidget) { w.Calendly.initPopupWidget({ url }); return }
+    ensure()
+    let tries = 0
+    const t = setInterval(() => {
+      tries++
+      if (w.Calendly?.initPopupWidget) { clearInterval(t); w.Calendly.initPopupWidget({ url }) }
+      else if (tries > 25) { clearInterval(t); window.open(url, '_blank', 'noopener') }
+    }, 120)
+  }
+  return <a className={`btn ${kind}`} href={url} onClick={open} onMouseEnter={ensure} onFocus={ensure}>{children}</a>
+}

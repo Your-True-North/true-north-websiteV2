@@ -1,11 +1,11 @@
-import { Page, Hero, Section, Split, Btn, Lined, CALL_MAP } from '@/app/components/tn/ui'
-import { Videos, Faq } from '@/app/components/tn/Interactive'
+import { Page, Hero, Section, Split, Lined, CALL_MAP } from '@/app/components/tn/ui'
+import { Videos, Faq, BookButton } from '@/app/components/tn/Interactive'
 
 const SPOTS_TOTAL = 10
 const SPOTS_TAKEN = 3 // update as cohort fills
 const SPOTS_LEFT = `${SPOTS_TOTAL - SPOTS_TAKEN} of ${SPOTS_TOTAL} spots remaining`
 
-const Call = ({ free }: { free?: boolean }) => <Btn href={CALL_MAP} kind="clay">{free ? 'Book your free discovery call →' : 'Book your discovery call →'}</Btn>
+const Call = ({ free }: { free?: boolean }) => <BookButton url={CALL_MAP}>{free ? 'Book your free discovery call →' : 'Book your discovery call →'}</BookButton>
 
 const stats = [['Somatic therapy, trained by', 'Gabor Maté'], ['Certified Coach', 'ICF + EMCC'], ['Structured programme', '12 Weeks'], ['Per cohort, maximum', '10 Men']]
 
