@@ -39,17 +39,17 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f3f2ee',
+  themeColor: '#1D1C1A',
 }
 
 export default function ShortFuseOptIn() {
   return (
     <div className={`${archivo.variable} ${s.sf}`}>
-      <div className={s.wrap}>
-        <div className={s.mast}><span>Your True North</span><span>Free · 14 days</span></div>
-      </div>
-
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" />
       <main>
+        <div className={s.mastOver}>
+          <div className={`${s.wrap} ${s.mast}`}><img src="/brand/compass-white.png" alt="Your True North" className={s.logo} /><span>Free · 14 days</span></div>
+        </div>
         <Hero />
         <section className={`${s.paper} ${s.factsBand}`}>
           <div className={s.wrap}>

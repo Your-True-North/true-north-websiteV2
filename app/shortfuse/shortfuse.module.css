@@ -465,3 +465,92 @@
 @media (prefers-reduced-motion: reduce) {
   .bar, .line, .go, .ar { transition: none; }
 }
+
+
+/* ===== Site design (Dec 2026): same look as the rest of yourtruenorth.me.
+   Overrides only; the words and the form are unchanged. ===== */
+.sf {
+  --paper: #F3EEE6;
+  --ink: #1D1C1A;
+  --navy: #1D1C1A;
+  --sage: #E8E1D5;
+  --soft: #5A554E;
+  --rule: #1D1C1A;
+  --clay: #8A4B32;
+  --f: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+:global(html):has(.sf), :global(body):has(.sf) { background: #1D1C1A !important; }
+.sf, .sf * { font-stretch: 100% !important; }
+.sf h1, .sf h2, .sf h3 { font-weight: 500 !important; }
+
+/* masthead: logo only, over the photo */
+.mastOver { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.mast { border-bottom: 0; padding-block: 28px; align-items: center; color: #D8D1C5; font-weight: 500; font-size: 13px; letter-spacing: 1.5px; }
+.logo { width: 34px; height: 34px; display: block; }
+
+/* hero: photo full bleed, words on the dark side */
+.heroFull { position: relative; overflow: hidden; min-height: 820px; display: flex; padding: 0 !important; }
+.sf .heroBg { filter: grayscale(1); object-position: center 35%; }
+.heroShade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,28,26,0.6) 0px, rgba(29,28,26,0) 150px), linear-gradient(90deg, #1D1C1A 0%, #1D1C1A 30%, rgba(29,28,26,0.82) 50%, rgba(29,28,26,0) 68%); }
+.heroInner { position: relative; z-index: 2; width: 100%; display: flex; align-items: center; padding-top: 120px; padding-bottom: 110px; }
+.heroFull .heroCopy { max-width: 560px; display: flex; flex-direction: column; gap: 22px; }
+.heroFull .forWho { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #D8D1C5; font-weight: 500; margin: 0 !important; max-width: 30rem; line-height: 1.6; }
+.sf h1.mega { font-weight: 500 !important; text-transform: none; font-size: clamp(40px, 5vw, 64px); line-height: 1.08; letter-spacing: -1.5px; margin: 0; }
+.heroFull .lede { font-size: 19px; line-height: 1.65; font-weight: 400; color: #D8D1C5; }
+.heroFull .lede em { font-weight: 600; color: #F3EEE6; }
+.heroFull .optin { margin-top: 6px; }
+.heroCap { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #A9A196; margin-top: 8px !important; }
+@media (max-width: 859px) {
+  .heroFull { min-height: 0; display: block; }
+  .sf .heroBg { height: 480px !important; object-position: 76% top !important; }
+  .heroShade { background: linear-gradient(180deg, rgba(29,28,26,0.5) 0px, rgba(29,28,26,0) 120px, rgba(29,28,26,0) 260px, #1D1C1A 480px); }
+  .heroInner { padding-top: 330px; padding-bottom: 56px; }
+}
+
+/* facts */
+.factsBand { padding-top: 56px; }
+.facts b { font-weight: 500; letter-spacing: -1px; }
+
+/* section labels and headings */
+.side { font-weight: 500; font-size: 13px; letter-spacing: 1.5px; border-top-width: 1px; color: var(--soft); }
+.navy .side { color: #D8D1C5; }
+.sf h2.big { text-transform: none; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -1px; }
+.quote { text-transform: none; font-weight: 500; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; letter-spacing: -1px; }
+.out { color: var(--clay); }
+.body { font-size: 18px; color: #3E3A35; }
+.body b { font-weight: 600; color: var(--ink); }
+.ask { font-weight: 500; font-size: 28px; line-height: 1.35; }
+.n { font-weight: 300; }
+.sf .steps h3 { font-weight: 600 !important; }
+.sign { text-transform: none; font-weight: 500; font-size: 28px; }
+
+/* lines: thin rules, quiet */
+.line { border-top-width: 1px; }
+.line:last-child { border-bottom-width: 1px; }
+.q { font-weight: 500; }
+.tag { font-weight: 500; letter-spacing: 1.2px; }
+.line[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-radius: 3px; }
+.textgo { font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 16px; border-bottom-width: 1px; }
+.faq details { border-top-width: 1px; }
+.faq details:last-child { border-bottom-width: 1px; }
+.faq summary { font-weight: 500; }
+.steps li, .facts, .heroRow { border-top-width: 1px; }
+
+/* form: field and button like the rest of the site */
+.field { border-top-width: 1px; }
+.field label { font-weight: 500; letter-spacing: 1.5px; font-size: 12px; }
+.field input { font-weight: 400; }
+.go { text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 16px; border-radius: 3px; background: var(--clay); color: #FFFFFF; padding: 16px 22px; }
+.go:hover, .navy .go:hover { background: var(--clay); opacity: .88; }
+.navy .go { background: var(--clay); color: #FFFFFF; }
+.field input:focus-visible { box-shadow: inset 0 -2px 0 var(--clay); }
+.go:focus-visible { outline-color: var(--clay); }
+.doneTitle, .sf .thanks { font-weight: 500; }
+
+/* footer and phone bar */
+.footer { background: #1D1C1A; border-top: 1px solid rgba(243,238,230,0.12); font-weight: 500; letter-spacing: 1.2px; color: #D8D1C5; }
+.bar { background: #1D1C1A; }
+.bar p { text-transform: none; font-weight: 500; font-size: 18px; }
+.bar button { background: var(--clay); color: #FFFFFF; text-transform: none; font-weight: 500; font-size: 15px; letter-spacing: 0; border-radius: 3px; }
