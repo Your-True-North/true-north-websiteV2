@@ -26,7 +26,7 @@ const details = [
 const faqs = [
   { q: "I've tried therapy before. How is this different?", a: 'Traditional therapy helps you understand the story. Somatic work changes the pattern in the body, where it actually lives. A lot of the men who come to me have done talk therapy and can explain their anger perfectly, and it still happens. This work goes into the nervous system and the body, to where the pattern was formed.' },
   { q: 'What does a typical session look like?', a: "Sessions are live and intimate, with True and your cohort of 10 men. We combine direct conversation, somatic practices, breathwork and parts work, depending on where you are in the programme. Every session is structured but responsive to what's actually happening for you that week." },
-  { q: '£333 a month feels like a lot.', a: "Aviva's Family Finances Report (January 2018) put the average cost of a UK divorce or separation at £14,561. The toll on your children, your relationship and your own health is harder to put a number on. Ask yourself what you'll keep paying if nothing changes." },
+  { q: '£333 a month feels like a lot.', a: "Saying yes here is where it starts to change. The people you care about stop treading on eggshells, you find a peace you haven't felt in years, and you begin to show up the way you've always wanted to." },
   { q: "I'm not sure I'm ready.", a: 'Book the call and say exactly that. Readiness is something we work out together on the call. The fact that you\'ve read this far already tells me something.' },
 ]
 
@@ -149,10 +149,7 @@ export default function TheMap() {
             </div>
           ))}
         </div>
-        <div className="stack s10">
-          <p className="p">Aviva&apos;s Family Finances Report put the average cost of a UK divorce or separation at £14,561. The toll on your children, your relationship and your own health is harder to put a number on.</p>
-          <p style={{ fontSize: 13, color: '#5A554E' }}>Source: Aviva, Family Finances Report, January 2018.</p>
-        </div>
+        <p className="p strong">Saying yes here is where it starts to change. The people you care about stop treading on eggshells, you find a peace you haven&apos;t felt in years, and you begin to show up the way you&apos;ve always wanted to.</p>
         <p className="p">The first step is a conversation. We&apos;ll talk honestly, I&apos;ll ask you some questions and you&apos;ll ask me some. By the end we&apos;ll both know whether this is the right fit.</p>
         <div className="row"><Call /></div>
       </Section>
