@@ -83,8 +83,7 @@ export default async function ShortFusePage(props: { searchParams: Promise<{ k?:
       {saveKey && <SaveKey shortFuseKey={linkKey} />}
       <Hero kicker={openUpTo > 0 ? `The Short Fuse · Day ${openUpTo} of 14` : 'Free · 14 days'} title="The Short Fuse"
         sub="A 14 day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond."
-        photo="/brand/sofa.jpg" pos="center 35%" phonePos="76% top"
-        shade="#1D1C1A 0%, #1D1C1A 30%, rgba(29,28,26,0.8) 52%, rgba(29,28,26,0) 68%">
+        photo="/brand/serious.jpg" pos="center 18%" phonePos="center top">
         {openUpTo === 0 && (
           <p className="p" style={{ fontSize: 16 }}>Each day opens with its email. Not signed up yet? <Link href="/shortfuse" style={{ color: '#F3EEE6', textDecoration: 'underline' }}>Start The Short Fuse here</Link>.</p>
         )}
