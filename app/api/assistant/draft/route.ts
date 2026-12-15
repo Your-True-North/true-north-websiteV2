@@ -16,9 +16,34 @@ import MailComposer from 'nodemailer/lib/mail-composer'
 export const runtime = 'nodejs'
 
 const MAILBOX = 'navigate@yourtruenorth.me'
-const FROM_NAME = 'True North'
+const FROM_NAME = 'True'
 const IMAP_HOST = 'mail.livemail.co.uk'
 const IMAP_PORT = 993
+
+// Branded signature added to every draft. Apple Mail only inserts its own
+// signature when a message is written in Mail, so IMAP drafts carry it here.
+const SIGNATURE_TEXT = [
+  '--',
+  'True',
+  'Anger & Addiction Coach, Your True North',
+  'Anything you picked up can be put down.',
+  'The Short Fuse, free for 14 days: https://yourtruenorth.me/shortfuse',
+].join('\n')
+
+// Cut-out photo and compass are transparent PNGs served from public/brand/email.
+const SIGNATURE_HTML =
+  "<table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse;font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;margin-top:22px;\"><tr><td valign=\"bottom\" style=\"padding:0 18px 0 0;\"><img src=\"https://yourtruenorth.me/brand/email/true-cutout.png\" width=\"104\" height=\"88\" alt=\"True\" style=\"display:block;width:104px;height:auto;border:0;\"></td><td valign=\"middle\" style=\"font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;padding-bottom:4px;\"><div style=\"font-size:18px;line-height:22px;font-weight:700;color:#1D1C1A;\">True</div><div style=\"font-size:13px;line-height:19px;color:#5E5850;\">Anger &amp; Addiction Coach</div><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:6px;\"><tr><td valign=\"middle\" style=\"padding-right:7px;\"><img src=\"https://yourtruenorth.me/brand/email/compass-ink.png\" width=\"18\" height=\"18\" alt=\"\" style=\"display:block;width:18px;height:18px;border:0;\"></td><td valign=\"middle\" style=\"font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;font-size:13px;line-height:18px;\"><a href=\"https://yourtruenorth.me\" style=\"color:#1D1C1A;text-decoration:none;font-weight:700;\">Your True North</a></td></tr></table><div style=\"font-size:13px;line-height:19px;padding-top:8px;color:#1D1C1A;font-style:italic;\">Anything you picked up can be put down.</div><table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-top:10px;border-collapse:separate;\"><tr><td style=\"background:#8A4B32;border-radius:3px;\"><a href=\"https://yourtruenorth.me/shortfuse\" style=\"display:inline-block;padding:7px 14px;font-family:'Hanken Grotesk',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;font-weight:700;color:#F3EEE6;text-decoration:none;\">The Short Fuse &middot; free for 14 days</a></td></tr></table></td></tr></table>"
+
+const escapeHtml = (value: string) =>
+  value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
+// Plain-text reply to simple HTML: blank lines make paragraphs, single line breaks stay.
+function bodyToHtml(text: string) {
+  return text
+    .split(/\n{2,}/)
+    .map(p => `<p style="margin:0 0 12px;">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`)
+    .join('')
+}
 
 function authorised(request: NextRequest) {
   const expected = process.env.ASSISTANT_SECRET || ''
@@ -125,7 +150,8 @@ export async function POST(request: NextRequest) {
         from: { name: FROM_NAME, address: MAILBOX },
         to,
         subject: replySubject,
-        text: body,
+        text: `${body}\n\n${SIGNATURE_TEXT}`,
+        html: `<div style="font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;">${bodyToHtml(body)}${SIGNATURE_HTML}</div>`,
         inReplyTo: originalId || undefined,
         references: [references, originalId].filter(Boolean).join(' ') || undefined,
       }).compile().build()
