@@ -15,7 +15,7 @@ export default function Home() {
     <Page>
       <Hero
         title="Your patterns are a symptom of something deeper."
-        sub="Anger. Addiction. ADHD? Can't settle, can't switch off, there in body and somewhere else in your head. Different faces of the same thing, and they cost you the same: your peace at home, your patience with the people you love, and the man you know you could be. Your body is still reacting to threats that no longer exist. This work goes to the root."
+        sub="Anger, addiction or ADHD, they all cost you the same thing: your peace at home and your patience with the people you love."
         photo="/brand/serious.jpg" pos="center 18%" phonePos="center top"
       >
         <div className="row">

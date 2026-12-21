@@ -9,7 +9,7 @@ export default function WorkWithMe() {
   return (
     <Page>
       <Hero
-        title="Two ways to work with me."
+        title="Three ways to work with me."
         sub="One to one, or in a small group of men. Both go to the root, both work with your mind and your body, and both are about the life your patterns have been costing you."
         photo="/brand/back.jpg" pos="center 62%" phonePos="center 72%"
       />
