@@ -128,7 +128,7 @@ export default function TheMap() {
           <div className="stack">
             <p className="kicker">This won&apos;t suit you if</p>
             <Lined items={[
-              "You're looking for a quick fix.",
+              "You'll find excuses not to show up.",
               "You're not willing to be honest with yourself.",
               "You think your anger is everyone else's fault.",
             ]} />

@@ -126,7 +126,7 @@ export default function MapPage() {
           ))}
         </ul>
         <p style={{ ...para(), color: C.muted }}>
-          It isn&apos;t for you if you&apos;re looking for a quick fix, or you think your anger is everyone else&apos;s fault.
+          It isn&apos;t for you if you&apos;ll find excuses not to show up, or you think your anger is everyone else&apos;s fault.
         </p>
       </Section>
 
