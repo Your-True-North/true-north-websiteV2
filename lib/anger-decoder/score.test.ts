@@ -13,13 +13,12 @@ test('dominant root: wound', () => {
     q2: ['a'], // wound 3
     q3: 'a', // cover 2, wound 2
     q5: 'a', // wound 3
-    q6: 'a', // wound 3, cover 2
     q9: 'a', // wound 3, cover 2
     q11: 'a', // wound 3
   }
   const result = scoreAnswers(answers)
   assert.equal(result.dominant, 'wound')
-  assert.equal(result.totals.wound, 20)
+  assert.equal(result.totals.wound, 17)
 })
 
 test('dominant root: cover', () => {
@@ -27,13 +26,11 @@ test('dominant root: cover', () => {
     q3: 'c', // cover 3
     q4: 'e', // cover 3, tool 1
     q5: 'c', // cover 3
-    q6: 'd', // cover 3
-    q8: 'b', // cover 2
     q11: 'b', // cover 3
   }
   const result = scoreAnswers(answers)
   assert.equal(result.dominant, 'cover')
-  assert.equal(result.totals.cover, 17)
+  assert.equal(result.totals.cover, 12)
 })
 
 test('dominant root: signal', () => {
@@ -41,27 +38,24 @@ test('dominant root: signal', () => {
     q1: 'c', // signal 3, overload 2
     q2: ['e'], // signal 3, cover 1
     q5: 'b', // tool 2, signal 1
-    q8: 'd', // signal 2
     q9: 'c', // signal 2, overload 1
     q11: 'c', // signal 3
   }
   const result = scoreAnswers(answers)
   assert.equal(result.dominant, 'signal')
-  assert.equal(result.totals.signal, 14)
+  assert.equal(result.totals.signal, 12)
 })
 
 test('dominant root: tool', () => {
   const answers: AnswerMap = {
     q3: 'd', // tool 3
     q5: 'e', // tool 3
-    q6: 'c', // tool 3
     q7: 'd', // tool 3
-    q8: 'a', // tool 3
     q11: 'd', // tool 3
   }
   const result = scoreAnswers(answers)
   assert.equal(result.dominant, 'tool')
-  assert.equal(result.totals.tool, 18)
+  assert.equal(result.totals.tool, 12)
 })
 
 test('dominant root: overload', () => {
@@ -137,4 +131,14 @@ test('an empty answer set still returns a deterministic shape', () => {
   assert.equal(result.dominant, 'wound')
   assert.equal(result.closeCall, true)
   assert.equal(result.flagSafety, false)
+})
+
+test('door questions and "None of these really" never score', () => {
+  const result = scoreAnswers({ a1: 'e', a2: 'c', q2: ['f'] })
+  assert.deepEqual(result.totals, { wound: 0, cover: 0, signal: 0, tool: 0, overload: 0 })
+})
+
+test('"It doesn\'t come out. I go quiet." points to cover', () => {
+  const result = scoreAnswers({ q3: 'e' })
+  assert.equal(result.totals.cover, 3)
 })

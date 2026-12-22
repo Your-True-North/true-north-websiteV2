@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { trackEvent } from '../components/GoogleAnalytics'
-import { PROMISE, SUB_LINE } from '../../lib/anger-decoder/config'
+import TnNav from '../components/tn/TnNav'
+import '../components/tn/tn.css'
+import { PROMISE } from '../../lib/anger-decoder/config'
+import { BookButton } from '../components/tn/Interactive'
+import { CALL_MAP } from '../components/tn/ui'
 import {
   FREETEXT_QUESTION_ID,
   QUESTIONS,
@@ -14,35 +18,42 @@ import {
 import { interstitialForLeader } from '../../lib/anger-decoder/interstitials'
 import { scoreAnswers, type AnswerMap } from '../../lib/anger-decoder/score'
 
-/* ── palette. One accent, used in two places only. ── */
-const GROUND = '#0B0B0B'
-const TYPE = '#EDE7DF'
-const TYPE_DIM = 'rgba(237,231,223,0.55)'
-const HAIRLINE = 'rgba(237,231,223,0.14)'
-const ACCENT = '#B4634A'
+/* ── palette: site brand (brand.md). Clay only on the sign-up button. ── */
+const GROUND = '#FAF9F6'
+const TYPE = '#1D1C1A'
+const TYPE_DIM = '#5A554E'
+const HAIRLINE = 'rgba(29,28,26,0.15)'
+const SAND = '#EEECE7'
+const ACCENT = '#8A4B32'
 
 const GROTESK =
-  "-apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Segoe UI', Arial, sans-serif"
-const SERIF = 'Gambarino, Georgia, serif'
+  "'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+const SERIF = GROTESK
 
 type FlowItem = { kind: 'question'; id: string } | { kind: 'interstitial' }
 
-const FLOW: FlowItem[] = [
+type Door = 'unsure' | 'know'
+
+/* Shared by both doors. The "Am I angry?" door adds a1 and a2 in front. */
+const SHARED_FLOW: FlowItem[] = [
   { kind: 'question', id: 'q1' },
   { kind: 'question', id: 'q2' },
   { kind: 'question', id: 'q3' },
   { kind: 'question', id: 'q4' },
   { kind: 'question', id: 'q5' },
-  { kind: 'question', id: 'q6' },
   { kind: 'interstitial' },
   { kind: 'question', id: 'q7' },
-  { kind: 'question', id: 'q8' },
   { kind: 'question', id: 'q9' },
   { kind: 'question', id: 'q_safety' },
   { kind: 'question', id: 'q10' },
   { kind: 'question', id: 'q11' },
   { kind: 'question', id: FREETEXT_QUESTION_ID },
 ]
+
+const FLOWS: Record<Door, FlowItem[]> = {
+  unsure: [{ kind: 'question', id: 'a1' }, { kind: 'question', id: 'a2' }, ...SHARED_FLOW],
+  know: SHARED_FLOW,
+}
 
 type Stage = 'landing' | 'flow' | 'gate' | 'result'
 
@@ -53,7 +64,9 @@ export default function AngerDecoderPage() {
   const [email, setEmail] = useState('')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [result, setResult] = useState<{ dominant: Root } | null>(null)
+  const [result, setResult] = useState<{ dominant: Root; closeCall: boolean; safety: boolean } | null>(null)
+  const [door, setDoor] = useState<Door>('know')
+  const FLOW = FLOWS[door]
   const [videoFailed, setVideoFailed] = useState(false)
 
   const stageRef = useRef(stage)
@@ -78,8 +91,10 @@ export default function AngerDecoderPage() {
   const leader: Root = useMemo(() => scoreAnswers(answers).dominant, [answers])
   const interstitial = useMemo(() => interstitialForLeader(leader), [leader])
 
-  const start = useCallback(() => {
-    trackEvent('decoder_start', {})
+  const start = useCallback((chosen: Door) => {
+    trackEvent('decoder_start', { door: chosen })
+    setDoor(chosen)
+    setAnswers({})
     setStage('flow')
     setIndex(0)
   }, [])
@@ -87,7 +102,7 @@ export default function AngerDecoderPage() {
   const goNext = useCallback(() => {
     setIndex((i) => {
       const next = i + 1
-      if (FLOW[i]?.kind === 'question' && FLOW[i].id === 'q6') {
+      if (FLOW[i]?.kind === 'question' && FLOW[i].id === 'q5') {
         trackEvent('decoder_q6_reached', {})
       }
       if (next >= FLOW.length) {
@@ -97,7 +112,7 @@ export default function AngerDecoderPage() {
       }
       return next
     })
-  }, [])
+  }, [FLOW])
 
   const goBack = useCallback(() => {
     setError(null)
@@ -137,7 +152,11 @@ export default function AngerDecoderPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Something went wrong')
       trackEvent('decoder_result_delivered', { root: data.dominant })
-      setResult({ dominant: data.dominant as Root })
+      setResult({
+        dominant: data.dominant as Root,
+        closeCall: Boolean(data.closeCall),
+        safety: Boolean(data.safety),
+      })
       setStage('result')
     } catch (err: any) {
       setError(err?.message || 'Something went wrong. Please try again.')
@@ -157,6 +176,7 @@ export default function AngerDecoderPage() {
 
   return (
     <main
+      className="tn"
       style={{
         minHeight: '100vh',
         background: GROUND,
@@ -173,21 +193,24 @@ export default function AngerDecoderPage() {
         .kyn-screen { animation: kynRise 200ms ease both; }
         .kyn-row {
           display: block; width: 100%; text-align: left;
-          background: none; border: none; border-top: 1px solid ${HAIRLINE};
+          background: ${SAND}; border: 1px solid transparent; border-radius: 3px;
           color: ${TYPE}; font-family: ${GROTESK}; font-size: 1.0625rem;
-          line-height: 1.45; padding: 1.15rem 0; min-height: 60px; cursor: pointer;
-          transition: color 200ms ease;
+          line-height: 1.45; padding: 1.05rem 1.25rem; min-height: 60px; cursor: pointer;
+          margin: 0 0 10px; transition: background 200ms ease, color 200ms ease;
         }
-        .kyn-row:last-of-type { border-bottom: 1px solid ${HAIRLINE}; }
-        .kyn-row[data-selected="true"] { color: ${ACCENT}; }
+        .kyn-row:hover { border-color: rgba(29,28,26,0.35); }
+        .kyn-row[data-selected="true"] { background: ${TYPE}; color: ${GROUND}; }
         .kyn-row:focus-visible, .kyn-btn:focus-visible, .kyn-input:focus-visible {
           outline: 1px solid ${TYPE}; outline-offset: 3px;
         }
         .kyn-btn {
           background: none; border: none; color: ${TYPE}; font-family: ${GROTESK};
-          font-size: 0.9375rem; letter-spacing: 0.02em; cursor: pointer;
+          font-size: 1rem; font-weight: 500; cursor: pointer;
           padding: 0.9rem 0; min-height: 48px; transition: opacity 200ms ease;
         }
+        .kyn-btn.primary { background: ${TYPE}; color: ${GROUND}; border-radius: 3px; padding: 1rem 1.9rem; }
+        .kyn-btn.outline { border: 1px solid ${TYPE}; border-radius: 3px; padding: calc(1rem - 1px) calc(1.9rem - 1px); }
+        .kyn-btn.clay { background: ${ACCENT}; color: #FFFFFF; border-radius: 3px; padding: 1rem 1.9rem; }
         .kyn-btn[disabled] { opacity: 0.35; cursor: default; }
         .kyn-input {
           width: 100%; background: none; border: none;
@@ -195,11 +218,13 @@ export default function AngerDecoderPage() {
           font-family: ${GROTESK}; font-size: 1.0625rem; padding: 0.9rem 0;
           min-height: 52px;
         }
-        .kyn-input::placeholder { color: rgba(237,231,223,0.3); }
+        .kyn-input::placeholder { color: rgba(29,28,26,0.4); }
         @media (min-width: 700px) {
           .kyn-q { font-size: 2.125rem !important; }
         }
       `}</style>
+
+      <header className="tn-navbar"><TnNav /></header>
 
       {/* progress: one thin line, no percentage, no step count */}
       <div
@@ -251,12 +276,14 @@ export default function AngerDecoderPage() {
             >
               {PROMISE}
             </div>
-            <p style={{ fontSize: '1.0625rem', color: TYPE_DIM, margin: '0 0 3rem' }}>
-              {SUB_LINE}
-            </p>
-            <button className="kyn-btn" onClick={start} style={{ color: TYPE }}>
-              Begin
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '2rem' }}>
+              <button className="kyn-btn primary" onClick={() => start('unsure')}>
+                Am I angry?
+              </button>
+              <button className="kyn-btn outline" onClick={() => start('know')}>
+                I&rsquo;m angry. Where&rsquo;s it coming from?
+              </button>
+            </div>
           </div>
         )}
 
@@ -292,7 +319,7 @@ export default function AngerDecoderPage() {
             )}
 
             <div style={{ display: 'flex', gap: '2rem', marginTop: '2.5rem' }}>
-              <button className="kyn-btn" onClick={goNext}>
+              <button className="kyn-btn primary" onClick={goNext}>
                 Continue
               </button>
               <button className="kyn-btn" onClick={goBack} style={{ color: TYPE_DIM }}>
@@ -350,7 +377,7 @@ export default function AngerDecoderPage() {
                 onChange={(e) => setEmail(e.target.value)}
               />
               <div style={{ display: 'flex', gap: '2rem', marginTop: '1.5rem' }}>
-                <button className="kyn-btn" type="submit" disabled={sending || !email}>
+                <button className="kyn-btn clay" type="submit" disabled={sending || !email}>
                   {sending ? 'Sending' : 'Send it to me'}
                 </button>
                 <button
@@ -379,25 +406,20 @@ export default function AngerDecoderPage() {
 
         {stage === 'result' && result && (
           <div className="kyn-screen" key="result">
-            <p
-              style={{
-                fontSize: '0.6875rem',
-                letterSpacing: '0.18em',
-                textTransform: 'uppercase',
-                color: TYPE_DIM,
-                margin: '0 0 1.5rem',
-              }}
-            >
-              Your root
+            <p style={{ fontSize: '1.0625rem', lineHeight: 1.5, color: TYPE_DIM, margin: '0 0 1rem' }}>
+              {result.closeCall
+                ? 'Your answers could point to more than one thing, but the main thing we\u2019re picking up is'
+                : 'Your answers point to'}
             </p>
-            {/* The only serif on the page, and the only other use of the accent. */}
+            {/* Root name: brand type, ink. */}
             <p
               style={{
                 fontFamily: SERIF,
                 fontSize: 'clamp(2.75rem, 12vw, 4.5rem)',
                 lineHeight: 1,
                 letterSpacing: '-0.02em',
-                color: ACCENT,
+                fontWeight: 500,
+                color: TYPE,
                 margin: '0 0 1.75rem',
               }}
             >
@@ -409,6 +431,12 @@ export default function AngerDecoderPage() {
             <p style={{ fontSize: '0.9375rem', color: TYPE_DIM, lineHeight: 1.6 }}>
               The full breakdown is on its way to your inbox.
             </p>
+            {/* No offer on the safety branch, matching the safety email. */}
+            {!result.safety && (
+              <div style={{ marginTop: '2.5rem' }}>
+                <BookButton url={CALL_MAP}>Book your free discovery call &rarr;</BookButton>
+              </div>
+            )}
           </div>
         )}
       </div>
@@ -485,7 +513,7 @@ function QuestionScreen({
             style={{ resize: 'vertical', lineHeight: 1.6, marginTop: '0.5rem' }}
           />
           <div style={{ display: 'flex', gap: '2rem', marginTop: '1.5rem' }}>
-            <button className="kyn-btn" onClick={onNext}>
+            <button className="kyn-btn primary" onClick={onNext}>
               Continue
             </button>
             <button className="kyn-btn" onClick={onNext} style={{ color: TYPE_DIM }}>
@@ -529,7 +557,7 @@ function QuestionScreen({
 
           <div style={{ display: 'flex', gap: '2rem', marginTop: '1.75rem' }}>
             {isMulti && (
-              <button className="kyn-btn" onClick={onNext} disabled={selected.length === 0}>
+              <button className="kyn-btn primary" onClick={onNext} disabled={selected.length === 0}>
                 Continue
               </button>
             )}

@@ -17,6 +17,8 @@ export type Question = {
   helper?: string
   type: 'single' | 'multi' | 'freetext' | 'flag'
   maxSelections?: number
+  /** Only shown to men who pick the "Am I angry?" door. Never scored. */
+  unsureOnly?: boolean
   options?: Option[]
 }
 
@@ -31,13 +33,18 @@ export const ROOT_NAMES: Record<Root, string> = {
   overload: 'The Overload',
 }
 
-/** One line shown on screen with the root name. The breakdown goes by email. */
+/** Shown on screen under the root name. Approved by True, 21 Dec 2026. The breakdown goes by email. */
 export const ROOT_ONE_LINERS: Record<Root, string> = {
-  wound: 'Your anger comes from being made small.',
-  cover: 'Your anger is covering something you have never been able to say.',
-  signal: 'Your anger is telling you something is wrong and you already know it.',
-  tool: 'Your anger is the tool you learned to use to stay in control.',
-  overload: 'Your anger is what happens when there is nothing left in the tank.',
+  wound:
+    "It hits hardest when you feel judged or not taken seriously, and afterwards it's shame. Something old may still be getting touched.",
+  cover:
+    "You go quiet, and afterwards there's sadness more than anger. Your anger may be standing in front of something you haven't let yourself feel.",
+  signal:
+    "It's there most days, even when nothing big has happened. Your anger may be telling you something in your life isn't right.",
+  tool:
+    'When you get angry, things move and people listen. Somewhere you learned that anger gets you what you need.',
+  overload:
+    "You're sleeping badly, it gets to you most days, and it shows up when you're already running on empty. A lot of your anger may be a body with nothing left in the tank.",
 }
 
 /** Q11 maps one to one onto a root. Used to break scoring ties. */
@@ -51,8 +58,34 @@ export const SAFETY_FLAG_OPTION_IDS = ['c', 'd']
 
 export const QUESTIONS: Question[] = [
   {
+    id: 'a1',
+    prompt: 'How often does something get under your skin?',
+    type: 'single',
+    unsureOnly: true,
+    options: [
+      { id: 'a', label: 'Rarely, if ever', weights: {} },
+      { id: 'b', label: 'About once a month', weights: {} },
+      { id: 'c', label: 'Every week or two', weights: {} },
+      { id: 'd', label: 'Most days', weights: {} },
+      { id: 'e', label: 'Several times a day', weights: {} },
+    ],
+  },
+  {
+    id: 'a2',
+    prompt: 'Has it got in the way with the people closest to you?',
+    type: 'single',
+    unsureOnly: true,
+    options: [
+      { id: 'a', label: 'Not that I can see', weights: {} },
+      { id: 'b', label: 'They tread carefully around me', weights: {} },
+      { id: 'c', label: "I've said things I can't take back", weights: {} },
+      { id: 'd', label: "I keep people at arm's length so it doesn't come out", weights: {} },
+      { id: 'e', label: "I'm not sure, nobody's said", weights: {} },
+    ],
+  },
+  {
     id: 'q1',
-    prompt: 'When did this start?',
+    prompt: 'How long has it been like this?',
     type: 'single',
     options: [
       { id: 'a', label: 'As far back as I can remember.', weights: { wound: 3, tool: 2 } },
@@ -75,6 +108,7 @@ export const QUESTIONS: Question[] = [
       { id: 'c', label: 'Being ignored, talked over, not taken seriously.', weights: { wound: 3, cover: 1 } },
       { id: 'd', label: 'Small things. Traffic. Tech. Noise. Someone chewing.', weights: { overload: 3 } },
       { id: 'e', label: "Feeling stuck in something I can't get out of.", weights: { signal: 3, cover: 1 } },
+      { id: 'f', label: 'None of these really', weights: {} },
     ],
   },
   {
@@ -84,8 +118,9 @@ export const QUESTIONS: Question[] = [
     options: [
       { id: 'a', label: 'Nought to a hundred. No warning.', weights: { cover: 2, wound: 2 } },
       { id: 'b', label: "Builds over a few hours, then it's gone.", weights: { overload: 2 } },
-      { id: 'c', label: 'Simmers for days and comes out sideways.', weights: { cover: 3 } },
+      { id: 'c', label: 'I keep holding it in, then it comes out over something small.', weights: { cover: 3 } },
       { id: 'd', label: 'I decide when it arrives.', weights: { tool: 3 } },
+      { id: 'e', label: "It doesn't come out. I go quiet.", weights: { cover: 3 } },
     ],
   },
   {
@@ -113,17 +148,6 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
-    id: 'q6',
-    prompt: 'Who sees it?',
-    type: 'single',
-    options: [
-      { id: 'a', label: 'Only the people closest to me.', weights: { wound: 3, cover: 2 } },
-      { id: 'b', label: 'Everywhere, fairly evenly.', weights: { overload: 2, signal: 1 } },
-      { id: 'c', label: "Mostly where I'm the one in charge.", weights: { tool: 3 } },
-      { id: 'd', label: 'Almost nobody. It stays in.', weights: { cover: 3 } },
-    ],
-  },
-  {
     id: 'q7',
     prompt: 'Growing up, who did the house arrange itself around?',
     type: 'single',
@@ -132,17 +156,6 @@ export const QUESTIONS: Question[] = [
       { id: 'b', label: 'Nobody. It was chaos.', weights: { cover: 2, wound: 1 } },
       { id: 'c', label: 'Nobody. It was calm.', weights: { signal: 2, overload: 1 } },
       { id: 'd', label: 'Me, eventually.', weights: { tool: 3 } },
-    ],
-  },
-  {
-    id: 'q8',
-    prompt: 'What made the arguing stop?',
-    type: 'single',
-    options: [
-      { id: 'a', label: 'Somebody getting louder, or frightening.', weights: { tool: 3 } },
-      { id: 'b', label: 'Somebody going silent, or walking out.', weights: { cover: 2 } },
-      { id: 'c', label: 'It never really stopped.', weights: { wound: 2, cover: 1 } },
-      { id: 'd', label: 'People talked it through.', weights: { signal: 2 } },
     ],
   },
   {
@@ -187,7 +200,7 @@ export const QUESTIONS: Question[] = [
       { id: 'b', label: '"I can’t say what this actually is."', weights: { cover: 3 } },
       { id: 'c', label: '"This is wrong and I’m done pretending it isn’t."', weights: { signal: 3 } },
       { id: 'd', label: '"Do what I need you to do."', weights: { tool: 3 } },
-      { id: 'e', label: '"I’ve got nothing left."', weights: { overload: 3 } },
+      { id: 'e', label: '"Enough. No more."', weights: { overload: 3 } },
     ],
   },
   {
@@ -207,7 +220,7 @@ export const TIE_BREAK_MAP: Record<string, Root> = {
 }
 
 /** Questions shown before the interstitial. */
-export const PRE_INTERSTITIAL_IDS = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6']
+export const PRE_INTERSTITIAL_IDS = ['a1', 'a2', 'q1', 'q2', 'q3', 'q4', 'q5']
 
 export function getQuestion(id: string): Question | undefined {
   return QUESTIONS.find((q) => q.id === id)

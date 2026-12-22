@@ -1,12 +1,11 @@
 import type { Metadata } from 'next'
-import { PROMISE, SUB_LINE } from '../../lib/anger-decoder/config'
+import { PROMISE } from '../../lib/anger-decoder/config'
 
 export const metadata: Metadata = {
   title: 'The Anger Decoder | Know Your North',
-  description: `${PROMISE} ${SUB_LINE}`,
+  description: PROMISE,
   openGraph: {
     title: PROMISE,
-    description: SUB_LINE,
   },
 }
 
