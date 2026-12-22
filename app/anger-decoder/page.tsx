@@ -5,8 +5,6 @@ import { trackEvent } from '../components/GoogleAnalytics'
 import TnNav from '../components/tn/TnNav'
 import '../components/tn/tn.css'
 import { PROMISE } from '../../lib/anger-decoder/config'
-import { BookButton } from '../components/tn/Interactive'
-import { CALL_MAP } from '../components/tn/ui'
 import {
   FREETEXT_QUESTION_ID,
   QUESTIONS,
@@ -65,11 +63,14 @@ export default function AngerDecoderPage() {
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<{ dominant: Root; closeCall: boolean; safety: boolean } | null>(null)
+  const [sent, setSent] = useState(false)
   const [door, setDoor] = useState<Door>('know')
   const FLOW = FLOWS[door]
   const [videoFailed, setVideoFailed] = useState(false)
 
   const stageRef = useRef(stage)
+  const answersRef = useRef(answers)
+  answersRef.current = answers
   const indexRef = useRef(index)
   useEffect(() => {
     stageRef.current = stage
@@ -106,8 +107,13 @@ export default function AngerDecoderPage() {
         trackEvent('decoder_q6_reached', {})
       }
       if (next >= FLOW.length) {
+        // Show the short answer first; the email form for the full breakdown sits under it.
+        const scored = scoreAnswers(answersRef.current)
         trackEvent('decoder_complete', {})
-        setStage('gate')
+        trackEvent('decoder_result_shown', { root: scored.dominant })
+        setResult({ dominant: scored.dominant, closeCall: scored.closeCall, safety: scored.flagSafety })
+        setSent(false)
+        setStage('result')
         return i
       }
       return next
@@ -152,12 +158,7 @@ export default function AngerDecoderPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Something went wrong')
       trackEvent('decoder_result_delivered', { root: data.dominant })
-      setResult({
-        dominant: data.dominant as Root,
-        closeCall: Boolean(data.closeCall),
-        safety: Boolean(data.safety),
-      })
-      setStage('result')
+      setSent(true)
     } catch (err: any) {
       setError(err?.message || 'Something went wrong. Please try again.')
     } finally {
@@ -428,13 +429,49 @@ export default function AngerDecoderPage() {
             <p style={{ fontSize: '1.0625rem', lineHeight: 1.6, margin: '0 0 2.5rem' }}>
               {ROOT_ONE_LINERS[result.dominant]}
             </p>
-            <p style={{ fontSize: '0.9375rem', color: TYPE_DIM, lineHeight: 1.6 }}>
-              The full breakdown is on its way to your inbox.
-            </p>
-            {/* No offer on the safety branch, matching the safety email. */}
-            {!result.safety && (
-              <div style={{ marginTop: '2.5rem' }}>
-                <BookButton url={CALL_MAP}>Book your free discovery call &rarr;</BookButton>
+            {sent ? (
+              <p style={{ fontSize: '0.9375rem', color: TYPE_DIM, lineHeight: 1.6 }}>
+                It&rsquo;s on its way to your inbox.
+              </p>
+            ) : (
+              <div>
+                <p style={{ fontSize: '1.25rem', lineHeight: 1.35, fontWeight: 500, margin: '0 0 1.25rem' }}>
+                  Want the full breakdown of what this means for you?
+                </p>
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    if (!sending) submit()
+                  }}
+                >
+                  <input
+                    className="kyn-input"
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    required
+                    placeholder="Your email"
+                    aria-label="Your email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                  <div style={{ marginTop: '1.25rem' }}>
+                    <button className="kyn-btn clay" type="submit" disabled={sending || !email}>
+                      {sending ? 'Sending' : 'Send me the full breakdown'}
+                    </button>
+                  </div>
+                </form>
+                {error && (
+                  <p style={{ color: ACCENT, fontSize: '0.875rem', marginTop: '1rem' }}>{error}</p>
+                )}
+                <p style={{ fontSize: '0.75rem', color: TYPE_DIM, marginTop: '1.5rem', lineHeight: 1.6 }}>
+                  I will send you your breakdown and follow up practices. You can leave at any
+                  time.{' '}
+                  <a href="/privacy" style={{ color: TYPE_DIM, textDecoration: 'underline' }}>
+                    Privacy policy
+                  </a>
+                  .
+                </p>
               </div>
             )}
           </div>

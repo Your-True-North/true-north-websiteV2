@@ -7,10 +7,9 @@
 //   sentences. Plain words. Questions put back to the reader. If a line cannot
 //   be pictured, cut it.
 //
-// Only The Wound is written. The other four are scaffolded and marked
-// TODO_COPY so they are obvious in a grep.
+// All five result emails are written (22 Dec 2026).
 
-import { COMMUNITY_PATH, DECODER_PATH } from './config'
+import { DECODER_PATH } from './config'
 import { ROOT_NAMES, type Root } from './questions'
 
 export const AI_TOKEN = '[AI_PERSONALISATION_PARAGRAPH]'
@@ -23,76 +22,115 @@ export type EmailTemplate = {
   body: string[]
 }
 
-const COMMUNITY_LINE = 'There is a room full of men doing this work already. You can see it here.'
+/** The MAP call. Moved here from the result screen (True, 22 Dec 2026). */
+const CALL_URL = 'https://calendly.com/callwithmason/the-map'
+const CALL_LINE = 'Book your free discovery call'
 
 /* ────────────────────────────────────────────────────────────────
-   THE WOUND
+   RESULT EMAILS. Written 22 Dec 2026 in True's voice, for his approval.
+   One per root. Each opens with the same line the result screen shows,
+   gives one thing to try today, and ends with one ask: the MAP call
+   (the link itself is added as the footer).
    ──────────────────────────────────────────────────────────────── */
 
+const CALL_ASK =
+  "If you want to work on this properly, that's what The MAP is for."
+
 const WOUND: EmailTemplate = {
-  subject: 'This started long before last week',
-  preview: 'Your anger came from somewhere. Here it is.',
+  subject: "Your result: The Wound",
+  preview: "Where your anger might be coming from, and one thing to try today.",
   body: [
-    'Your anger comes from being made small.',
-    'Not by your wife. Not by your boss. Long before either of them.',
-    'Somewhere back there you were humiliated, or dismissed, or laughed at, or treated like you did not count. And you were too young to do anything about it.',
-    'So you built something that would make sure it never happened again. That is what your anger is. It was how you protected yourself when you had nothing else to protect yourself with.',
-    'It worked. That is why it is still here.',
-    'Men carrying that kind of shame do not feel it as shame. They feel it as fury, and they point it outwards. Outwards you survive. Inwards you do not.',
-    'Now look at where it actually fires.',
-    'Not at the man who cut you up on the road. At your wife, when she uses a certain tone. At your son, when he does not listen the first time.',
-    'Ask yourself why it only shows up with the people you love the most. You already know. It is the only place you have ever put the guard down.',
+    "My man,",
+    "Your answers point to The Wound. Your anger is protecting you from something that hurt you in the past and never healed, usually from being made to feel small or judged.",
+    "Your anger is doing a job. It's like a bodyguard. It's there to protect you from feeling the shame of being made to feel like you didn't matter.",
+    "Back then it probably helped. The problem is your nervous system hasn't been informed that that danger no longer exists. So when you hear a certain tone of voice, someone talks over you or corrects you in front of people, it jumps in before you've had a chance to think.",
     AI_TOKEN,
-    'Here is what it is costing you.',
-    'Your kids, your partner, maybe your friends. They are probably treading on eggshells around you.',
-    'Unsure what version of you is coming up today. Scared to say something because they know you are not ready to hear it.',
-    'And this is not who you want to be.',
+    "It's usually the people closest to you who get the most of it, because they're the ones you feel safe with.",
     SECONDARY_TOKEN,
-    'So here is one thing to do today.',
-    'Next time the heat comes up, do not try to control it. Go underneath it and find the sentence. It is nearly always one of two. You think I am nothing. Or you are not listening to me.',
-    'Do not say it out loud. Do not act on it. Just find it.',
-    'Your anger has to shout because nothing underneath it is allowed to speak.',
-    'You do not fix this by managing your temper. You fix it by going to what your temper has been protecting. That is slower. It is harder. It is the only version that holds.',
-    'Tomorrow I am sending you the first day of a three day nervous system reset. Ten minutes a day, and the practices are weighted for exactly what came back in your result.',
-    'Where you are now does not have to be where you end up.',
-    'True',
+    "The simplest thing you can try tonight is to sit in stillness. Find some silence, with no music and nothing else, maybe just before you go to sleep, and notice if you feel anything before you try to change it.",
+    "Any discomfort that comes up is more than likely what your anger is trying to protect you from feeling.",
+    CALL_ASK,
+    "Where you are now does not have to be where you end up.",
+    "True 🙏🏾",
   ],
 }
 
-/* ────────────────────────────────────────────────────────────────
-   THE COVER, THE SIGNAL, THE TOOL, THE OVERLOAD
-   Scaffolded only. Replace every TODO_COPY string.
-   ──────────────────────────────────────────────────────────────── */
+const COVER: EmailTemplate = {
+  subject: "Your result: The Cover",
+  preview: "What your anger might be protecting you from feeling.",
+  body: [
+    "My man,",
+    "Your answers point to The Cover. Your anger is standing in front of something you're not allowing yourself to feel, usually stemming from a sadness or fear.",
+    "Anger can feel easier than the sadness or fear it's protecting you from feeling, so it shows up first, in its many forms.",
+    "I know this one well. I lived with anger for years, and when I stopped being angry was when I was most depressed. Looking back, it makes sense.",
+    AI_TOKEN,
+    SECONDARY_TOKEN,
+    "The simplest thing you can try tonight is to sit in stillness. Find some silence, with no music and nothing else, maybe just before you go to sleep, and notice if you feel anything before you try to change it.",
+    "Any discomfort that comes up is more than likely what your anger is trying to protect you from feeling.",
+    CALL_ASK,
+    "True 🙏🏾",
+  ],
+}
 
-function scaffold(root: Root): EmailTemplate {
-  const name = ROOT_NAMES[root]
-  return {
-    subject: `TODO_COPY subject line for ${name}`,
-    preview: `TODO_COPY preview text for ${name}`,
-    body: [
-      `TODO_COPY opening line naming what ${name} actually is.`,
-      'TODO_COPY where it came from, in plain words.',
-      'TODO_COPY why it made sense at the time and why it is still running.',
-      'TODO_COPY where it actually fires now, with a picture the reader recognises.',
-      'TODO_COPY a question put back to the reader.',
-      AI_TOKEN,
-      'TODO_COPY what it is costing him, named concretely.',
-      SECONDARY_TOKEN,
-      'TODO_COPY one thing to do today, small and specific.',
-      'TODO_COPY the line that reframes the practice.',
-      'Tomorrow I am sending you the first day of a three day nervous system reset. Ten minutes a day, and the practices are weighted for exactly what came back in your result.',
-      'Where you are now does not have to be where you end up.',
-      'True',
-    ],
-  }
+const SIGNAL: EmailTemplate = {
+  subject: "Your result: The Signal",
+  preview: "Your anger might be trying to tell you something.",
+  body: [
+    "My man,",
+    "Your answers point to The Signal. Your anger is telling you something in your life isn't right, usually something you already know needs to change.",
+    "It might be your relationship, your career or something in yourself, and the fact you're not changing it is causing that inner frustration.",
+    "So you might find yourself getting petty and sweating the small stuff, even on days when nothing big has happened.",
+    "There was a point in my life when I felt like something needed to change, but I ignored it, and because of that, life got a lot worse before it got better.",
+    AI_TOKEN,
+    SECONDARY_TOKEN,
+    "The simplest thing you can try tonight is to sit in stillness. Find some silence, with no music and nothing else, maybe just before you go to sleep, and notice if you feel anything before you try to change it.",
+    "Any discomfort that comes up is more than likely what your anger is trying to protect you from feeling.",
+    CALL_ASK,
+    "True 🙏🏾",
+  ],
+}
+
+const TOOL: EmailTemplate = {
+  subject: "Your result: The Tool",
+  preview: "Where you learned that anger gets things done.",
+  body: [
+    "My man,",
+    "Your answers point to The Tool. Your anger is something you learned to use to get what you need, usually because it once worked.",
+    "You probably grew up around anger and saw that it got results. Maybe it was the only way people would listen to you. When you get angry, things happen and people listen.",
+    "This was true for me. My anger seemed to get things done, but I didn't realise it was doing a lot more harm than good in the long run.",
+    AI_TOKEN,
+    "The people around you pay for it. They start agreeing just to keep the peace, and you can't tell if they're with you or just scared of you.",
+    SECONDARY_TOKEN,
+    "The simplest thing you can try tonight is to sit in stillness. Find some silence, with no music and nothing else, maybe just before you go to sleep, and notice if you feel anything before you try to change it.",
+    "Any discomfort that comes up is more than likely what your anger is trying to protect you from feeling.",
+    CALL_ASK,
+    "True 🙏🏾",
+  ],
+}
+
+const OVERLOAD: EmailTemplate = {
+  subject: "Your result: The Overload",
+  preview: "What happens when you have nothing left.",
+  body: [
+    "My man,",
+    "Your answers point to The Overload. Your anger is what comes out when you're exhausted, usually from going too long without rest.",
+    "When life is going well, you have more patience and more time for people. When you're worn out, there's nothing left, so the small things get to you first.",
+    "A lot of us keep busy so we don't have to stop, and the tiredness builds up until it lands on someone who didn't deserve it.",
+    AI_TOKEN,
+    SECONDARY_TOKEN,
+    "The simplest thing you can try tonight is to sit in stillness. Find some silence, with no music and nothing else, maybe just before you go to sleep, and notice if you feel anything before you try to change it.",
+    "Any discomfort that comes up is more than likely what your anger is trying to protect you from feeling.",
+    CALL_ASK,
+    "True 🙏🏾",
+  ],
 }
 
 export const TEMPLATES: Record<Root, EmailTemplate> = {
   wound: WOUND,
-  cover: scaffold('cover'),
-  signal: scaffold('signal'),
-  tool: scaffold('tool'),
-  overload: scaffold('overload'),
+  cover: COVER,
+  signal: SIGNAL,
+  tool: TOOL,
+  overload: OVERLOAD,
 }
 
 /* ────────────────────────────────────────────────────────────────
@@ -102,55 +140,39 @@ export const TEMPLATES: Record<Root, EmailTemplate> = {
 
 export const SECONDARY_PARAGRAPHS: Record<Root, Record<Root, string>> = {
   wound: {
-    wound: '',
-    cover:
-      'There is a second thing in your result. You keep most of it in. So the shame goes quiet and stays quiet, and it comes out later at someone who did nothing.',
-    signal:
-      'There is a second thing in your result. Some of your anger is accurate. Something in your life right now is genuinely wrong, and the old wound is making it louder than it needs to be.',
-    tool: 'There is a second thing in your result. You have learned to use it. When the room needs to move, your anger moves it, and afterwards you tell yourself it was necessary.',
-    overload:
-      'There is a second thing in your result. You are running on empty. On a full tank the old wound stays underneath. With no reserve it reaches the surface in seconds.',
+    wound: "",
+    cover: "There's a second thing in your result, and that's The Cover. You keep a lot of it in, so it comes out later at someone who didn't do anything.",
+    signal: "There's a second thing in your result, and that's The Signal. Something in your life right now really isn't right, and something that hurt you in the past makes it feel even bigger.",
+    tool: "There's a second thing in your result, and that's The Tool. When you need things to happen, your anger makes them happen, and afterwards you tell yourself it was needed.",
+    overload: "There's a second thing in your result, and that's The Overload. When you're tired, there's nothing holding the old hurt back, so it comes up fast.",
   },
   cover: {
-    wound:
-      'There is a second thing in your result. Underneath the cover is something older that was never allowed to be said out loud.',
-    cover: '',
-    signal:
-      'There is a second thing in your result. Part of what you are holding down is a true reading of your situation. You have covered it so long you stopped checking whether it was right.',
-    tool: 'There is a second thing in your result. When keeping it in stops working, you use it deliberately, and that is the version other people remember.',
-    overload:
-      'There is a second thing in your result. Holding it in takes energy you do not have. That is why the small things get through first.',
+    wound: "There's a second thing in your result, and that's The Wound. Underneath what you're holding in is something that hurt you in the past and never healed.",
+    cover: "",
+    signal: "There's a second thing in your result, and that's The Signal. Some of what you're holding in is telling you something in your life isn't right.",
+    tool: "There's a second thing in your result, and that's The Tool. When holding it in stops working, you use your anger on purpose, and that's the side people remember.",
+    overload: "There's a second thing in your result, and that's The Overload. Holding it all in wears you out, which is why the small things get to you first.",
   },
   signal: {
-    wound:
-      'There is a second thing in your result. The situation is real, and it is landing on something old, which is why your reaction is bigger than the moment.',
-    cover:
-      'There is a second thing in your result. You know what is wrong and you have not said it. The signal is clear and it has nowhere to go.',
-    signal: '',
-    tool: 'There is a second thing in your result. When the signal is ignored, you escalate on purpose to force the change.',
-    overload:
-      'There is a second thing in your result. You are worn down, and a worn down man cannot tell an urgent problem from a loud one.',
+    wound: "There's a second thing in your result, and that's The Wound. What's happening now is real, but it's also bringing up something that hurt you in the past, which is why your reaction feels bigger than the moment.",
+    cover: "There's a second thing in your result, and that's The Cover. You know what's wrong, but you haven't said it, so the anger has nowhere to go.",
+    signal: "",
+    tool: "There's a second thing in your result, and that's The Tool. When nobody listens, you turn the anger up on purpose to make things change.",
+    overload: "There's a second thing in your result, and that's The Overload. When you're worn out, it's hard to tell a real problem from a small one.",
   },
   tool: {
-    wound:
-      'There is a second thing in your result. You learned the tool from someone who used it on you.',
-    cover:
-      'There is a second thing in your result. Between uses you keep everything in, so nobody sees it coming when you decide to use it.',
-    signal:
-      'There is a second thing in your result. You mostly bring it out when something genuinely is not right, which is why it keeps feeling justified.',
-    tool: '',
-    overload:
-      'There is a second thing in your result. When you are depleted the tool comes out for things that never needed it.',
+    wound: "There's a second thing in your result, and that's The Wound. You may have learned to use anger from someone who used it on you.",
+    cover: "There's a second thing in your result, and that's The Cover. Most of the time you keep it in, so nobody sees it coming when it comes out.",
+    signal: "There's a second thing in your result, and that's The Signal. You mostly use it when something really isn't right, which is why it keeps feeling justified.",
+    tool: "",
+    overload: "There's a second thing in your result, and that's The Overload. When you're tired, you use it for things that never needed it.",
   },
   overload: {
-    wound:
-      'There is a second thing in your result. Empty is when the old stuff surfaces. Rest is not a luxury for you, it is what keeps the lid on.',
-    cover:
-      'There is a second thing in your result. You hold it in all day, and holding costs energy, and by the evening there is none left.',
-    signal:
-      'There is a second thing in your result. Some of the load is a real problem you have not dealt with. Sleep will not fix that part.',
-    tool: 'There is a second thing in your result. When you are empty you reach for control, because control is faster than recovery.',
-    overload: '',
+    wound: "There's a second thing in your result, and that's The Wound. When you're tired, old hurts come up more easily, so rest matters more for you than you might think.",
+    cover: "There's a second thing in your result, and that's The Cover. You hold a lot in all day, and that wears you out by the evening.",
+    signal: "There's a second thing in your result, and that's The Signal. Some of what's wearing you out is a real problem you haven't dealt with yet, and sleep won't fix that part.",
+    tool: "There's a second thing in your result, and that's The Tool. When you're tired, anger feels like the quickest way to get control back.",
+    overload: "",
   },
 }
 
@@ -194,22 +216,20 @@ function escapeHtml(text: string): string {
 }
 
 function renderHtml(paragraphs: string[], footerLinkHref?: string): string {
+  // Plain, like True's own Kit emails (the "Text only" template): no fonts,
+  // no colours, no boxes. The call link is an ordinary underlined line.
   const body = paragraphs
     .filter((p) => p && p.trim().length > 0)
-    .map((p) => `  <p style="margin: 0 0 22px;">${escapeHtml(p)}</p>`)
+    .map((p) => `<p>${escapeHtml(p)}</p>`)
     .join('\n')
 
   const footer = footerLinkHref
-    ? `\n  <p style="margin: 0; padding-top: 16px; border-top: 1px solid #e2e2de;"><a href="${footerLinkHref}" style="color: #2d6a4f; text-decoration: none; font-weight: 600;">${escapeHtml(
-        COMMUNITY_LINE
-      )}</a></p>`
+    ? `\n<p><a href="${footerLinkHref}" style="text-decoration: underline;">${escapeHtml(CALL_LINE)}</a></p>`
     : ''
 
-  return `
-<div style="font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.6; color: #141410; max-width: 560px; margin: 0 auto; padding: 28px 22px;">
+  return `<table cellpadding="0" cellspacing="0" style="width:100%;margin:0 auto"><tbody><tr><td>
 ${body}${footer}
-</div>
-`.trim()
+</td></tr></tbody></table>`
 }
 
 export type BuiltEmail = { subject: string; preview: string; html: string; text: string }
@@ -222,10 +242,12 @@ export function buildResultEmail(
   dominant: Root,
   secondary: Root,
   aiParagraph: string,
-  siteOrigin: string
+  siteOrigin: string,
+  /** Only name a second result when it scored close to the main one. */
+  closeCall = false
 ): BuiltEmail {
   const template = TEMPLATES[dominant]
-  const secondaryParagraph = SECONDARY_PARAGRAPHS[dominant][secondary] || ''
+  const secondaryParagraph = closeCall ? SECONDARY_PARAGRAPHS[dominant][secondary] || '' : ''
 
   const paragraphs = template.body
     .map((p) => {
@@ -235,13 +257,11 @@ export function buildResultEmail(
     })
     .filter((p) => p.length > 0)
 
-  const communityUrl = `${siteOrigin}${COMMUNITY_PATH}`
-
   return {
     subject: template.subject,
     preview: template.preview,
-    html: renderHtml(paragraphs, communityUrl),
-    text: [...paragraphs, '', `${COMMUNITY_LINE} ${communityUrl}`].join('\n\n'),
+    html: renderHtml(paragraphs, CALL_URL),
+    text: [...paragraphs, '', `${CALL_LINE}: ${CALL_URL}`].join('\n\n'),
   }
 }
 

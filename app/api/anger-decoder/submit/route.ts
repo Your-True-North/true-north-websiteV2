@@ -5,13 +5,29 @@ import { Resend } from 'resend'
 import { assertServerEnv, warnMissingServerEnv } from '../../../../lib/anger-decoder/config'
 import { buildPersonalisation } from '../../../../lib/anger-decoder/ai'
 import { buildResultEmail, buildSafetyEmail } from '../../../../lib/anger-decoder/emails'
-import { FREETEXT_QUESTION_ID } from '../../../../lib/anger-decoder/questions'
+import { FREETEXT_QUESTION_ID, ROOT_NAMES } from '../../../../lib/anger-decoder/questions'
 import { scoreAnswers, type AnswerMap } from '../../../../lib/anger-decoder/score'
 
 // Loud on boot. The request path throws, so a missing secret is never silent.
 warnMissingServerEnv()
 
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'True <kyn@yourtruenorth.me>'
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || 'True <navigate@yourtruenorth.me>'
+
+/* ── Client CRM: Zapier workflow anger-decoder-to-client-crm adds a row to the CRM sheet ── */
+const CRM_HOOK_URL = 'https://hooks.zapier.com/hooks/catch/29312981/CvI7VuzazSSozbgLX/'
+
+async function sendToCrm(payload: Record<string, unknown>): Promise<void> {
+  try {
+    const res = await fetch(CRM_HOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+    if (!res.ok) console.error('[anger-decoder] CRM hook failed:', res.status, await res.text())
+  } catch (error: any) {
+    console.error('[anger-decoder] CRM hook threw:', error?.message || error)
+  }
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
@@ -123,6 +139,17 @@ export async function POST(request: Request) {
 
   await subscribeToKit(email, tags, freeText)
 
+  // Every man who gives his email goes into the Client CRM, safety branch included.
+  await sendToCrm({
+    email,
+    result: ROOT_NAMES[dominant],
+    also: scoring.closeCall ? ROOT_NAMES[secondary] : '',
+    door: answers['a1'] !== undefined ? 'Am I angry?' : "I'm angry. Where's it coming from?",
+    signed_up_at: new Date().toISOString(),
+    in_his_words: freeText.slice(0, 1500),
+    safety: flagSafety,
+  })
+
   /* Safety branch bypasses all marketing. No AI call, no offer, no links. */
   if (flagSafety) {
     const safety = buildSafetyEmail(dominant)
@@ -145,7 +172,7 @@ export async function POST(request: Request) {
   // Degrades to an empty string on failure or timeout. Never blocks the send.
   const aiParagraph = await buildPersonalisation(freeText, dominant, secondary)
 
-  const built = buildResultEmail(dominant, secondary, aiParagraph, origin)
+  const built = buildResultEmail(dominant, secondary, aiParagraph, origin, scoring.closeCall)
 
   try {
     const res = await resend.emails.send({

@@ -36,15 +36,15 @@ export const ROOT_NAMES: Record<Root, string> = {
 /** Shown on screen under the root name. Approved by True, 21 Dec 2026. The breakdown goes by email. */
 export const ROOT_ONE_LINERS: Record<Root, string> = {
   wound:
-    "It hits hardest when you feel judged or not taken seriously, and afterwards it's shame. Something old may still be getting touched.",
+    'Your anger is protecting you from something that hurt you in the past and never healed, usually from being made to feel small or judged.',
   cover:
-    "You go quiet, and afterwards there's sadness more than anger. Your anger may be standing in front of something you haven't let yourself feel.",
+    "Your anger is standing in front of something you're not allowing yourself to feel, usually stemming from a sadness or fear.",
   signal:
-    "It's there most days, even when nothing big has happened. Your anger may be telling you something in your life isn't right.",
+    "Your anger is telling you something in your life isn't right, usually something you already know needs to change.",
   tool:
-    'When you get angry, things move and people listen. Somewhere you learned that anger gets you what you need.',
+    'Your anger is something you learned to use to get what you need, usually because it once worked.',
   overload:
-    "You're sleeping badly, it gets to you most days, and it shows up when you're already running on empty. A lot of your anger may be a body with nothing left in the tank.",
+    "Your anger is what comes out when you're exhausted, usually from going too long without rest.",
 }
 
 /** Q11 maps one to one onto a root. Used to break scoring ties. */
@@ -106,7 +106,7 @@ export const QUESTIONS: Question[] = [
       { id: 'a', label: "Being spoken to like I'm stupid, or corrected in front of other people.", weights: { wound: 3 } },
       { id: 'b', label: "Someone not doing what they said they'd do.", weights: { signal: 2, tool: 1 } },
       { id: 'c', label: 'Being ignored, talked over, not taken seriously.', weights: { wound: 3, cover: 1 } },
-      { id: 'd', label: 'Small things. Traffic. Tech. Noise. Someone chewing.', weights: { overload: 3 } },
+      { id: 'd', label: 'Small things like traffic, tech, or noise', weights: { overload: 3 } },
       { id: 'e', label: "Feeling stuck in something I can't get out of.", weights: { signal: 3, cover: 1 } },
       { id: 'f', label: 'None of these really', weights: {} },
     ],
@@ -116,11 +116,11 @@ export const QUESTIONS: Question[] = [
     prompt: 'How does it arrive?',
     type: 'single',
     options: [
-      { id: 'a', label: 'Nought to a hundred. No warning.', weights: { cover: 2, wound: 2 } },
+      { id: 'a', label: 'It goes from nought to a hundred with no warning', weights: { cover: 2, wound: 2 } },
       { id: 'b', label: "Builds over a few hours, then it's gone.", weights: { overload: 2 } },
       { id: 'c', label: 'I keep holding it in, then it comes out over something small.', weights: { cover: 3 } },
       { id: 'd', label: 'I decide when it arrives.', weights: { tool: 3 } },
-      { id: 'e', label: "It doesn't come out. I go quiet.", weights: { cover: 3 } },
+      { id: 'e', label: "It doesn't come out, I just go quiet", weights: { cover: 3 } },
     ],
   },
   {
@@ -128,11 +128,11 @@ export const QUESTIONS: Question[] = [
     prompt: 'Where does it land in your body first?',
     type: 'single',
     options: [
-      { id: 'a', label: 'Chest. Heat rising.', weights: { wound: 1, cover: 1 } },
+      { id: 'a', label: 'In my chest, like heat rising', weights: { wound: 1, cover: 1 } },
       { id: 'b', label: 'Jaw, throat, everything tightens.', weights: { cover: 2 } },
-      { id: 'c', label: 'Gut. Slightly sick.', weights: { cover: 2, wound: 1 } },
-      { id: 'd', label: 'Hands and arms. I need to move.', weights: { overload: 2 } },
-      { id: 'e', label: "I don't feel anything. I just act.", weights: { cover: 3, tool: 1 } },
+      { id: 'c', label: 'In my gut, I feel slightly sick', weights: { cover: 2, wound: 1 } },
+      { id: 'd', label: 'In my hands and arms, I need to move', weights: { overload: 2 } },
+      { id: 'e', label: "I don't feel anything, I just act", weights: { cover: 3, tool: 1 } },
     ],
   },
   {
@@ -140,11 +140,11 @@ export const QUESTIONS: Question[] = [
     prompt: "Ninety seconds after it's over, what's actually there?",
     type: 'single',
     options: [
-      { id: 'a', label: 'Shame. I hate myself for it.', weights: { wound: 3 } },
-      { id: 'b', label: 'Justified. They had it coming.', weights: { tool: 2, signal: 1 } },
-      { id: 'c', label: 'Hollow. Flat. Empty.', weights: { cover: 3 } },
+      { id: 'a', label: 'Shame, I hate myself for it', weights: { wound: 3 } },
+      { id: 'b', label: 'Justified, they had it coming', weights: { tool: 2, signal: 1 } },
+      { id: 'c', label: "Hollow and flat, like there's nothing there", weights: { cover: 3 } },
       { id: 'd', label: 'Wiped out.', weights: { overload: 3 } },
-      { id: 'e', label: "Nothing. I've moved on.", weights: { tool: 3 } },
+      { id: 'e', label: "Nothing, I've already moved on", weights: { tool: 3 } },
     ],
   },
   {
@@ -153,8 +153,8 @@ export const QUESTIONS: Question[] = [
     type: 'single',
     options: [
       { id: 'a', label: "One person's mood set the temperature for everybody.", weights: { wound: 2, tool: 2 } },
-      { id: 'b', label: 'Nobody. It was chaos.', weights: { cover: 2, wound: 1 } },
-      { id: 'c', label: 'Nobody. It was calm.', weights: { signal: 2, overload: 1 } },
+      { id: 'b', label: 'Nobody, it was chaos', weights: { cover: 2, wound: 1 } },
+      { id: 'c', label: 'Nobody, it was calm', weights: { signal: 2, overload: 1 } },
       { id: 'd', label: 'Me, eventually.', weights: { tool: 3 } },
     ],
   },
@@ -163,8 +163,8 @@ export const QUESTIONS: Question[] = [
     prompt: 'Was there someone whose job it should have been to step in?',
     type: 'single',
     options: [
-      { id: 'a', label: "Yes. And they didn't.", weights: { wound: 3, cover: 2 } },
-      { id: 'b', label: 'Yes. And they did.', weights: { signal: 1 } },
+      { id: 'a', label: "Yes, and they didn't", weights: { wound: 3, cover: 2 } },
+      { id: 'b', label: 'Yes, and they did', weights: { signal: 1 } },
       { id: 'c', label: 'There was nothing to step into.', weights: { signal: 2, overload: 1 } },
       { id: 'd', label: 'I was the one who stepped in.', weights: { tool: 2, wound: 1 } },
     ],
@@ -176,7 +176,7 @@ export const QUESTIONS: Question[] = [
     options: [
       { id: 'a', label: 'No', weights: {} },
       { id: 'b', label: "I've thrown or broken things", weights: {} },
-      { id: 'c', label: 'Once. It frightened me', weights: {} },
+      { id: 'c', label: 'Once, and it frightened me', weights: {} },
       { id: 'd', label: 'More than once', weights: {} },
     ],
   },
@@ -185,8 +185,8 @@ export const QUESTIONS: Question[] = [
     prompt: 'How are you sleeping?',
     type: 'single',
     options: [
-      { id: 'a', label: 'Seven hours or more. I wake up recovered.', weights: { wound: 1, tool: 1, signal: 1 } },
-      { id: 'b', label: 'Under six. Running on fumes.', weights: { overload: 3 } },
+      { id: 'a', label: 'Seven hours or more, and I wake up recovered', weights: { wound: 1, tool: 1, signal: 1 } },
+      { id: 'b', label: "Under six, I'm running on fumes", weights: { overload: 3 } },
       { id: 'c', label: 'I sleep, but I never switch off.', weights: { overload: 2, cover: 1 } },
       { id: 'd', label: 'Depends entirely on the week.', weights: { overload: 1 } },
     ],
