@@ -8,6 +8,7 @@ type Resource = { kind: string; title: string; body: string; href?: string; cta?
 
 const RESOURCES: Resource[] = [
   { kind: 'Free · 14 days', title: 'The Short Fuse', body: 'A 14-day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond.', href: '/shortfuse', cta: 'Start The Short Fuse →', photo: '/brand/sofa.jpg', pos: '72% 30%' },
+  { kind: 'Free quiz · a few minutes', title: 'The Anger Decoder', body: "In a few minutes you'll get a first look at what might be driving your anger, whether it's loud or quiet.", href: '/anger-decoder', cta: 'Take the Anger Decoder →' },
   { kind: 'PDF Guide', title: 'Realistic Anger Management', body: 'Five simple actions to minimise your anger response', photo: 'https://images.unsplash.com/photo-1503198515498-d0bd9ed16902?w=900&q=70&auto=format&fit=crop', pos: 'center' },
   { kind: 'Video Series', title: 'The Space Method', body: 'Break old patterns in 14 days by shifting the way you see, feel, and move through life.', photo: 'https://images.unsplash.com/photo-1518893647222-31f6b0dc2fb6?w=900&q=70&auto=format&fit=crop', pos: 'center 60%' },
   { kind: 'Ebook', title: 'A Mans Guide to Knowing Himself', body: 'The knowledge every man must have if he wants to lead himself and his life.', photo: 'https://images.unsplash.com/photo-1627893363380-2700f33433a6?w=900&q=70&auto=format&fit=crop', pos: 'center 40%' },
@@ -78,10 +79,10 @@ export default function Library() {
         <div className="grid cards">
           {RESOURCES.map(r => (
             <div className="stack s16" key={r.title}>
-              <div className={`cover${r.soon ? ' soon' : ''}${r.photo ? ' art' : ''}`}>
+              <div className={`cover${r.soon ? ' soon' : ''}${r.photo || !r.soon ? ' art' : ''}`}>
                 {r.photo && <div className="cover-photo" style={{ backgroundImage: `url(${r.photo})`, backgroundPosition: r.pos || 'center' }} />}
                 <div className="cover-top"><img src="/brand/compass-white.png" alt="" /><p className="kicker">{r.kind}</p></div>
-                {r.photo && <p className="cover-title">{r.title}</p>}
+                {(r.photo || !r.soon) && <p className="cover-title">{r.title}</p>}
               </div>
               <h3 className="t3">{r.title}</h3>
               <p className="p" style={{ fontSize: 16 }}>{r.body}</p>
