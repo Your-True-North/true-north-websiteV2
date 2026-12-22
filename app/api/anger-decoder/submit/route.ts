@@ -62,7 +62,7 @@ async function subscribeToKit(
   tags: string[],
   freeText: string
 ): Promise<void> {
-  const apiKey = process.env.KIT_API_KEY
+  const apiKey = process.env.KIT_API_KEY || process.env.CONVERTKIT_API_KEY
   const formId = process.env.KIT_FORM_ID
   if (!apiKey || !formId) return
 

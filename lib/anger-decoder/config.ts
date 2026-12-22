@@ -18,12 +18,9 @@ export const AI_MODEL = 'claude-sonnet-4-6'
 /** Hard ceiling on the personalisation call. The email sends without it on timeout. */
 export const AI_TIMEOUT_MS = 8000
 
-export const REQUIRED_SERVER_ENV = [
-  'KIT_API_KEY',
-  'KIT_FORM_ID',
-  'RESEND_API_KEY',
-  'ANTHROPIC_API_KEY',
-] as const
+// Only the email key is required. Kit and the AI paragraph are optional:
+// without them the result email still sends, and the CRM still gets the lead.
+export const REQUIRED_SERVER_ENV = ['RESEND_API_KEY'] as const
 
 export function missingServerEnv(): string[] {
   return REQUIRED_SERVER_ENV.filter((key) => !process.env[key])
