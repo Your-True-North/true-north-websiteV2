@@ -5,7 +5,7 @@ import { Resend } from 'resend'
 import { assertServerEnv, warnMissingServerEnv } from '../../../../lib/anger-decoder/config'
 import { buildPersonalisation } from '../../../../lib/anger-decoder/ai'
 import { buildResultEmail, buildSafetyEmail } from '../../../../lib/anger-decoder/emails'
-import { FREETEXT_QUESTION_ID, ROOT_NAMES } from '../../../../lib/anger-decoder/questions'
+import { FREETEXT_QUESTION_ID, QUESTIONS, ROOT_NAMES } from '../../../../lib/anger-decoder/questions'
 import { scoreAnswers, type AnswerMap } from '../../../../lib/anger-decoder/score'
 
 // Loud on boot. The request path throws, so a missing secret is never silent.
@@ -53,6 +53,25 @@ function clientIp(request: Request): string {
   const forwarded = request.headers.get('x-forwarded-for')
   if (forwarded) return forwarded.split(',')[0].trim()
   return request.headers.get('x-real-ip') || 'unknown'
+}
+
+/** Every answer he gave, as one readable paragraph for the CRM: "Question? Answer." in order. */
+function answersParagraph(answers: AnswerMap): string {
+  const lines: string[] = []
+  for (const q of QUESTIONS) {
+    if (q.id === FREETEXT_QUESTION_ID) continue
+    const raw = answers[q.id]
+    if (raw === undefined) continue
+    const picked = (Array.isArray(raw) ? raw : [raw])
+      .map((id) => q.options?.find((o) => o.id === id)?.label)
+      .filter((label): label is string => Boolean(label))
+      .map((label) => label.replace(/[.]+$/, ''))
+    if (picked.length) {
+      const text = picked.join(' and ')
+      lines.push(`${q.prompt} ${text}${/[.!?"\u201d\u2019]$/.test(text) ? '' : '.'}`)
+    }
+  }
+  return lines.join(' ')
 }
 
 /* ── Kit (ConvertKit) ── */
@@ -147,6 +166,7 @@ export async function POST(request: Request) {
     door: answers['a1'] !== undefined ? 'Am I angry?' : "I'm angry. Where's it coming from?",
     signed_up_at: new Date().toISOString(),
     in_his_words: freeText.slice(0, 1500),
+    answers: answersParagraph(answers),
     safety: flagSafety,
   })
 
