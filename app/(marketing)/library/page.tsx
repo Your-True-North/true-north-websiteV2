@@ -8,12 +8,12 @@ type Resource = { kind: string; title: string; body: string; href?: string; cta?
 
 const RESOURCES: Resource[] = [
   { kind: 'Free · 14 days', title: 'The Short Fuse', body: 'A 14-day course to help you release anger without guilt, shame or bottling it up. Five minutes a day to shift how you respond.', href: '/shortfuse', cta: 'Start The Short Fuse →', photo: '/brand/sofa.jpg', pos: '72% 30%' },
-  { kind: 'PDF Guide', title: 'Realistic Anger Management', body: 'Five simple actions to minimise your anger response', photo: '/brand/serious.jpg', pos: 'center 22%' },
-  { kind: 'Video Series', title: 'The Space Method', body: 'Break old patterns in 14 days by shifting the way you see, feel, and move through life.', photo: '/brand/silhouette.jpg', pos: 'center 60%' },
-  { kind: 'Ebook', title: 'A Mans Guide to Knowing Himself', body: 'The knowledge every man must have if he wants to lead himself and his life.', photo: '/brand/back.jpg', pos: 'center 55%' },
-  { kind: 'PDF Template', title: 'Integration Journal', body: 'Track your transformation with clear prompts to support reflection, processing, and growth.', photo: '/brand/glasses.jpg', pos: 'center 25%' },
-  { kind: 'PDF Guide', title: 'Retain or Release', body: "A Man's Guide to Sexual Energy Mastery - should you release or retain? Most men are leaking their power without knowing it.", photo: '/brand/profile.jpg', pos: 'center 30%' },
-  { kind: 'Audio practice', title: 'Awaken The Truth', body: 'A 5-minute mind-body audio to help ignite and empower as you start your day.', soon: true, photo: '/brand/breathwork.jpg', pos: 'center 30%' },
+  { kind: 'PDF Guide', title: 'Realistic Anger Management', body: 'Five simple actions to minimise your anger response', photo: 'https://images.unsplash.com/photo-1503198515498-d0bd9ed16902?w=900&q=70&auto=format&fit=crop', pos: 'center' },
+  { kind: 'Video Series', title: 'The Space Method', body: 'Break old patterns in 14 days by shifting the way you see, feel, and move through life.', photo: 'https://images.unsplash.com/photo-1518893647222-31f6b0dc2fb6?w=900&q=70&auto=format&fit=crop', pos: 'center 60%' },
+  { kind: 'Ebook', title: 'A Mans Guide to Knowing Himself', body: 'The knowledge every man must have if he wants to lead himself and his life.', photo: 'https://images.unsplash.com/photo-1627893363380-2700f33433a6?w=900&q=70&auto=format&fit=crop', pos: 'center 40%' },
+  { kind: 'PDF Template', title: 'Integration Journal', body: 'Track your transformation with clear prompts to support reflection, processing, and growth.', photo: 'https://images.unsplash.com/photo-1638537690617-ebc561143de0?w=900&q=70&auto=format&fit=crop', pos: 'center' },
+  { kind: 'PDF Guide', title: 'Retain or Release', body: "A Man's Guide to Sexual Energy Mastery - should you release or retain? Most men are leaking their power without knowing it.", photo: 'https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?w=900&q=70&auto=format&fit=crop', pos: 'center' },
+  { kind: 'Audio practice', title: 'Awaken The Truth', body: 'A 5-minute mind-body audio to help ignite and empower as you start your day.', soon: true, photo: 'https://images.unsplash.com/photo-1563223588-f99cf9bdc6d6?w=900&q=70&auto=format&fit=crop', pos: 'center' },
   { kind: 'Coming soon', title: 'More Resources Coming Soon', body: 'Additional tools and practices are being crafted to support your transformation journey.', soon: true },
 ]
 
