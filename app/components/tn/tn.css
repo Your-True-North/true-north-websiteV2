@@ -73,6 +73,9 @@
 /* nav */
 .tn .tn-nav { position: relative; z-index: 6; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 6%; display: flex; gap: 20px; justify-content: space-between; align-items: center; color: #F3EEE6; }
 .tn .tn-navbar { background: #1D1C1A; }
+.tn .tn-nav.stuck { position: fixed; top: 0; left: 0; right: 0; max-width: none; z-index: 50; background: rgba(29,28,26,0.97); padding-top: 12px; padding-bottom: 12px; padding-left: max(6%, calc((100% - 1200px) / 2 + 72px)); padding-right: max(6%, calc((100% - 1200px) / 2 + 72px)); border-bottom: 1px solid rgba(243,238,230,0.1); animation: tn-drop .2s ease-out; }
+@keyframes tn-drop { from { transform: translateY(-100%); } to { transform: none; } }
+.tn .tn-nav.stuck .tn-links { top: 60px; }
 .tn .tn-logo img { width: 34px; height: 34px; }
 .tn .tn-links { display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; align-items: center; }
 .tn .tn-links a, .tn .tn-links button { color: #F3EEE6; background: none; border: none; font-size: 15px; cursor: pointer; padding: 0; }
@@ -119,7 +122,7 @@
   .tn .hero-shade { background: linear-gradient(180deg, rgba(29,28,26,0.55) 0px, rgba(29,28,26,0) 130px, rgba(29,28,26,0) 280px, #1D1C1A 500px) !important; }
   .tn .hero-text { padding-top: 330px !important; padding-bottom: 64px !important; }
   .tn .menu-btn { display: flex; }
-  .tn .tn-links { display: none; position: absolute; top: 84px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: #1D1C1A; padding: 8px 6% 20px; border-top: 1px solid rgba(243,238,230,0.15); }
+  .tn .tn-links { display: none; position: absolute; top: 72px; right: 6%; left: auto; width: 240px; flex-direction: column; align-items: stretch; gap: 0; background: #1D1C1A; padding: 6px 20px 10px; border: 1px solid rgba(243,238,230,0.15); border-radius: 3px; box-shadow: 0 12px 32px rgba(0,0,0,0.35); }
   .tn .tn-links.open { display: flex; }
   .tn .tn-links a, .tn .tn-links button { padding: 14px 0; font-size: 18px; border-bottom: 1px solid rgba(243,238,230,0.1); text-align: left; }
   .tn .wrap, .tn .split { padding-top: 80px; padding-bottom: 80px; }

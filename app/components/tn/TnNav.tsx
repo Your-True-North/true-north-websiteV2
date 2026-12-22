@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -8,6 +8,9 @@ const ADMIN_EMAIL = 'kyn@yourtruenorth.me'
 
 export default function TnNav() {
   const [open, setOpen] = useState(false)
+  const [stuck, setStuck] = useState(false)
+  const [navH, setNavH] = useState(0)
+  const navRef = useRef<HTMLElement>(null)
   const [user, setUser] = useState<any>(null)
   const pathname = usePathname()
 
@@ -21,6 +24,18 @@ export default function TnNav() {
     setOpen(false)
   }, [pathname])
 
+  // Menu stays with you as you scroll: after the first screenful it pins to the top as a slim dark bar.
+  useEffect(() => {
+    const onScroll = () => {
+      const past = window.scrollY > 160
+      if (past && navRef.current && !navH) setNavH(navRef.current.offsetHeight)
+      setStuck(past)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [navH])
+
   const isAdmin = user && user.email?.toLowerCase() === ADMIN_EMAIL
 
   const goLogin = (e: React.MouseEvent) => {
@@ -33,7 +48,8 @@ export default function TnNav() {
   return (
     <>
       <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" />
-      <nav className="tn-nav" aria-label="Main">
+      {stuck && <div aria-hidden="true" style={{ height: navH }} />}
+      <nav ref={navRef} className={`tn-nav${stuck ? ' stuck' : ''}`} aria-label="Main">
         <Link href="/" className="tn-logo" aria-label="Home">
           <img src="/brand/compass-white.png" alt="True" />
         </Link>
@@ -49,6 +65,7 @@ export default function TnNav() {
           </svg>
         </button>
         <div className={`tn-links${open ? ' open' : ''}`}>
+          <Link href="/">Home</Link>
           <Link href="/about">About</Link>
           <Link href="/work">Work With Me</Link>
           <Link href="/library">Library</Link>
